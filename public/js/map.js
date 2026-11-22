@@ -258,7 +258,7 @@ function gambarLaporan(rows) {
   for (const r of rows) {
     const jenis = normalJenis(r.jenis);
     const status = statusLaporan(r);
-    const judul = `Laporan warga — ${labelJenis(jenis)} • ${status.label}`;
+    const judul = `Laporan Warga | ${labelJenis(jenis)} | ${status.label}`;
     const penanda = L.marker([r.lat, r.lng], {
       icon: buatIkon(r, true),
       riseOnHover: true,

@@ -31,7 +31,7 @@ class StatsService
 
         $perJenisAncaman = [];
         foreach ($spots as $spot) {
-            $nama = $spot->jenisAncaman ?: ($spot->jenis === 'abrasi' ? 'Abrasi' : 'Banjir Rob');
+            $nama = Legacy::jenisAncaman($spot->jenis, $spot->jenisAncaman);
             $perJenisAncaman[$nama] = ($perJenisAncaman[$nama] ?? 0) + 1;
         }
 

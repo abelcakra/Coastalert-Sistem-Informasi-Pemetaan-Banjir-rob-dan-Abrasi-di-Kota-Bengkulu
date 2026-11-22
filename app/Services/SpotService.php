@@ -109,9 +109,7 @@ class SpotService
             $jenisAncaman = Legacy::teks($existing?->jenisAncaman);
         }
 
-        $jenisAncaman = $jenisAncaman !== ''
-            ? $jenisAncaman
-            : ($jenis === 'rob' ? 'Banjir Rob' : ($jenis === 'abrasi' ? 'Abrasi' : ''));
+        $jenisAncaman = Legacy::jenisAncaman($jenis ?? '', $jenisAncaman);
 
         $kategori = in_array($body['kategori'] ?? null, Legacy::KATEGORI, true)
             ? $body['kategori']

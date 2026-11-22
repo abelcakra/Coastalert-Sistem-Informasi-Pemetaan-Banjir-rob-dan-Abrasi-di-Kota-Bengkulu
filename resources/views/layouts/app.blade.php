@@ -55,8 +55,6 @@
 
   @yield('content')
 
-  @yield('footer')
-
   <!-- Widget asisten informasi HARA -->
   <script type="module" src="{{ asset('js/chat.js?v=7') }}"></script>
   @yield('scripts')

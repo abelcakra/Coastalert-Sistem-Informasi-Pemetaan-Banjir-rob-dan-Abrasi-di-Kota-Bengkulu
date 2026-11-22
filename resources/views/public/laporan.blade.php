@@ -81,12 +81,6 @@
   </main>
 @endsection
 
-@section('footer')
-  <footer>
-    <p>&copy; {{ date('Y') }} CoastAlert — Sistem Informasi Geografis Pesisir Kota Bengkulu.</p>
-  </footer>
-@endsection
-
 @section('scripts')
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script type="module" src="{{ asset('js/laporan.js?v=1') }}"></script>

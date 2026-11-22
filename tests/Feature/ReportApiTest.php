@@ -100,7 +100,7 @@ class ReportApiTest extends TestCase
             ->assertJsonPath('spot.id', 'lpr_'.$id);
 
         $spotId = (string) $verified->json('spot.id');
-        $this->assertDatabaseHas('spots', ['id' => $spotId, 'jenis' => 'rob', 'terverifikasi' => 1]);
+        $this->assertDatabaseHas('spots', ['id' => $spotId, 'jenis' => 'rob', 'jenisAncaman' => 'Banjir Rob', 'terverifikasi' => 1]);
 
         $second = $this->withHeaders($this->adminHeaders())
             ->patchJson('/api/reports/'.$id, [
@@ -274,5 +274,33 @@ class ReportApiTest extends TestCase
                 'status' => 'diverifikasi',
                 'jadikanTitik' => true,
             ])->assertStatus(404);
+    }
+
+    public function test_verifikasi_laporan_abrasi_menjadi_titik_otomatis_masuk_kategori_abrasi_dan_gelombang_ekstrim(): void
+    {
+        $created = $this->postJson('/api/reports', $this->validReport([
+            'jenis' => 'abrasi',
+            'deskripsi' => 'Pengikisan bibir pantai.',
+        ]))->assertCreated();
+
+        $id = (string) $created->json('data.id');
+
+        $verified = $this->withHeaders($this->adminHeaders())
+            ->patchJson('/api/reports/'.$id, [
+                'status' => 'diverifikasi',
+                'jadikanTitik' => true,
+            ])->assertOk();
+
+        $spotId = (string) $verified->json('spot.id');
+        $this->assertDatabaseHas('spots', [
+            'id' => $spotId,
+            'jenis' => 'abrasi',
+            'jenisAncaman' => 'Abrasi dan Gelombang Ekstrim',
+            'terverifikasi' => 1,
+        ]);
+
+        $stats = $this->withHeaders($this->adminHeaders())->getJson('/api/stats/admin')->assertOk();
+        $this->assertSame(1, $stats->json('perJenisAncaman.Abrasi dan Gelombang Ekstrim'));
+        $this->assertArrayNotHasKey('Abrasi', $stats->json('perJenisAncaman'));
     }
 }

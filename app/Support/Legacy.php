@@ -14,6 +14,11 @@ final class Legacy
 {
     public const JENIS = ['rob', 'abrasi'];
 
+    public const JENIS_ANCAMAN = [
+        'rob' => 'Banjir Rob',
+        'abrasi' => 'Abrasi dan Gelombang Ekstrim',
+    ];
+
     public const KATEGORI = ['Rendah', 'Sedang', 'Tinggi'];
 
     public const STATUS_KOORDINAT = ['perkiraan', 'referensi_lokasi', 'terverifikasi'];
@@ -65,6 +70,32 @@ final class Legacy
     public static function teks(mixed $nilai): string
     {
         return trim((string) ($nilai ?? ''));
+    }
+
+    /**
+     * Return the canonical threat label for a point type.
+     *
+     * Older report-generated points used the shorter "Abrasi" label. It is
+     * normalised here so charts and filters do not split one category in two.
+     */
+    public static function jenisAncaman(string $jenis, mixed $nilai = null): string
+    {
+        $teks = self::teks($nilai);
+        $baku = self::JENIS_ANCAMAN[$jenis] ?? '';
+
+        if ($teks === '') {
+            return $baku;
+        }
+
+        if ($jenis === 'abrasi' && (strcasecmp($teks, 'Abrasi') === 0 || strcasecmp($teks, self::JENIS_ANCAMAN['abrasi']) === 0)) {
+            return self::JENIS_ANCAMAN['abrasi'];
+        }
+
+        if ($jenis === 'rob' && (strcasecmp($teks, 'rob') === 0 || strcasecmp($teks, self::JENIS_ANCAMAN['rob']) === 0)) {
+            return self::JENIS_ANCAMAN['rob'];
+        }
+
+        return $teks;
     }
 
     /**

@@ -127,7 +127,7 @@ php artisan migrate
 
 Migration membuat struktur tabel yang dibutuhkan aplikasi, termasuk `spots`, `reports`, dan `admin_tokens`, serta tabel bawaan Laravel.
 
-> **Penting:** Migration tidak memuat ulang 57 titik rawan. Data titik merupakan data operasional yang harus diimpor dari sumber data yang telah diverifikasi melalui fitur impor GeoJSON atau CSV di panel administrator. Untuk berkas JSON warisan seperti `data/spots.json`, gunakan perintah `php artisan coastalert:import-spots-json "D:\Praktikum WEB\Coastalert\data\spots.json"` (tambahkan `--dry-run` untuk simulasi). Jangan menjalankan `migrate:fresh`, `db:wipe`, atau migration ulang pada database yang sudah berisi data operasional.
+> **Penting:** Migration tidak memuat ulang 57 titik rawan. Data titik merupakan data operasional yang harus diimpor dari sumber yang sudah diverifikasi melalui fitur impor GeoJSON atau CSV di panel administrator. Untuk berkas JSON warisan yang berisi array titik, gunakan `php artisan coastalert:import-spots-json "path/to/spots.json" --dry-run` untuk simulasi, lalu jalankan tanpa `--dry-run` jika hasilnya sudah sesuai. Jangan menjalankan `migrate:fresh`, `db:wipe`, atau migration ulang pada database yang sudah berisi data operasional.
 
 Jika aplikasi sudah terpasang dan database `coastalert` sudah berisi data, lewati langkah migration.
 
@@ -146,10 +146,10 @@ Buka `http://127.0.0.1:8000`. Jika menggunakan virtual host Laragon, gunakan dom
 | `app/Http/Controllers/` | Controller halaman publik, panel admin, dan API |
 | `app/Models/` | Model `Spot`, `Report`, dan `AdminToken` |
 | `app/Services/` | Logika laporan, titik, statistik, impor, autentikasi, foto, wilayah, dan chat |
-| `app/Console/Commands/` | Perintah artisan, termasuk impor data lama |
+| `app/Console/Commands/` | Perintah artisan untuk impor data, pembuatan laporan demo, dan pemeriksaan Ollama |
 | `config/coastalert.php` | Konfigurasi data spasial, unggahan, admin, dan Ollama |
 | `database/migrations/` | Struktur database CoastAlert dan tabel bawaan Laravel |
-| `public/css/` dan `public/js/` | Aset tampilan publik dan panel admin |
+| `public/css/`, `public/js/`, dan `public/admin/` | Aset tampilan publik dan panel admin |
 | `public/img/` | Logo dan citra pendukung |
 | `public/img/gea/` | Citra raster Zona Bahaya GEA untuk peta |
 | `public/uploads/` | Foto laporan masyarakat |
@@ -241,7 +241,7 @@ OLLAMA_NUM_CTX=16384
 OLLAMA_TEMPERATURE=0.3
 ```
 
-`OLLAMA_NUM_CTX` perlu cukup besar karena konteks layanan informasi memuat seluruh katalog titik rawan. Nilai default 16.384 mencegah daftar 57 titik terpotong saat model menjawab.
+`OLLAMA_NUM_CTX` perlu cukup besar karena konteks layanan informasi memuat seluruh katalog titik rawan. Nilai default 16.384 membantu agar daftar titik tidak terpotong saat model menjawab.
 
 Periksa koneksi server dan ketersediaan model kapan saja dengan:
 
@@ -268,9 +268,9 @@ Fitur pengelolaan titik mencakup penentuan koordinat melalui peta, pengaturan je
 
 Laporan yang diverifikasi dapat dijadikan titik rawan baru jika koordinatnya berada di dalam batas Kota Bengkulu. Titik hasil laporan diberi status koordinat `perkiraan` dan tetap dapat diperbarui oleh administrator.
 
-## Pemetaan 57 Titik Rawan
+## Katalog Titik Rawan
 
-Katalog operasional CoastAlert saat ini berisi 57 titik rawan pesisir Kota Bengkulu. Sebaran berdasarkan data operasional adalah:
+Data inventaris awal CoastAlert berisi 57 titik rawan pesisir Kota Bengkulu. Sebarannya berdasarkan kecamatan adalah:
 
 | Kecamatan | Jumlah titik |
 |---|---:|
@@ -281,11 +281,11 @@ Katalog operasional CoastAlert saat ini berisi 57 titik rawan pesisir Kota Bengk
 | Teluk Segara | 10 |
 | **Total** | **57** |
 
-Berdasarkan jenis ancaman, terdapat 7 titik banjir rob dan 50 titik abrasi. Berdasarkan tingkat kerawanan, terdapat 3 titik kategori Rendah, 18 titik kategori Sedang, dan 36 titik kategori Tinggi.
+Pada 57 titik inventaris awal tersebut, terdapat 7 titik banjir rob dan 50 titik abrasi. Berdasarkan tingkat kerawanan, terdapat 3 titik kategori Rendah, 18 titik kategori Sedang, dan 36 titik kategori Tinggi.
 
 Setiap titik memiliki atribut utama berupa nama, kecamatan, jenis ancaman, tingkat kerawanan, koordinat, status koordinat, deskripsi, sumber data, dan status verifikasi. Status koordinat yang digunakan adalah `perkiraan`, `referensi_lokasi`, dan `terverifikasi`. Titik yang berada di luar batas Kota Bengkulu tidak ditampilkan dalam katalog publik.
 
-Data 57 titik merupakan data operasional yang sudah ada. Migration hanya membuat struktur tabel dan tidak membuat ulang data tersebut. Penambahan titik baru dapat dilakukan melalui panel administrator, termasuk melalui impor GeoJSON atau CSV dan melalui verifikasi laporan masyarakat.
+Data 57 titik tersebut merupakan data operasional yang sudah ada. Migration hanya membuat struktur tabel dan tidak membuat ulang data tersebut. Jumlah titik dapat bertambah melalui panel administrator, baik lewat impor GeoJSON/CSV maupun verifikasi laporan masyarakat yang dijadikan titik baru.
 
 ## Visualisasi GEA
 
@@ -322,7 +322,7 @@ Alur pelaporan masyarakat:
 
 Laporan yang ditolak tidak ditampilkan pada peta publik. Laporan dengan koordinat di luar batas Kota Bengkulu tidak dapat dijadikan titik rawan baru.
 
-## Automated Tests
+## Pengujian Otomatis
 
 Jalankan seluruh pengujian dengan:
 
@@ -341,6 +341,8 @@ Pengujian menggunakan database terpisah bernama `coastalert_test`. Berkas `tests
 Database utama `coastalert` tidak digunakan oleh pengujian. Bootstrap pengujian menolak nama database yang tidak berakhiran `_test` atau yang menunjuk ke database `coastalert`.
 
 Cakupan pengujian mencakup halaman publik, autentikasi administrator, API titik rawan, API laporan, statistik, impor GeoJSON/CSV, layanan chat, validasi utilitas, layanan foto, dan pemeriksaan wilayah.
+
+Untuk keperluan demo, perintah `php artisan coastalert:seed-dummy-reports` membuat 10 laporan dummy (5 rob dan 5 abrasi) melalui `ReportService`. Perintah ini idempoten, hanya menulis ke tabel `reports`, dan tidak membuat titik rawan. Jangan menjalankannya pada database operasional yang sudah berisi data sebenarnya.
 
 ## Catatan Keamanan
 

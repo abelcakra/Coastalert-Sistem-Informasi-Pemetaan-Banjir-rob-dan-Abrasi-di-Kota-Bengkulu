@@ -47,4 +47,20 @@ class LegacyTest extends TestCase
         $this->assertStringStartsWith('sp_', Legacy::newId('sp'));
         $this->assertStringStartsWith('rp_', Legacy::newId('rp'));
     }
+
+    public function test_jenis_ancaman_mengembalikan_label_baku_dan_menangani_abrasi(): void
+    {
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi'));
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi', null));
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi', ''));
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi', 'Abrasi'));
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi', 'abrasi'));
+        $this->assertSame('Abrasi dan Gelombang Ekstrim', Legacy::jenisAncaman('abrasi', 'Abrasi dan Gelombang Ekstrim'));
+        $this->assertSame('Banjir Rob', Legacy::jenisAncaman('rob'));
+        $this->assertSame('Banjir Rob', Legacy::jenisAncaman('rob', null));
+        $this->assertSame('Banjir Rob', Legacy::jenisAncaman('rob', ''));
+        $this->assertSame('Banjir Rob', Legacy::jenisAncaman('rob', 'rob'));
+        $this->assertSame('Banjir Rob', Legacy::jenisAncaman('rob', 'Banjir Rob'));
+        $this->assertSame('Ancaman Kustom', Legacy::jenisAncaman('abrasi', 'Ancaman Kustom'));
+    }
 }

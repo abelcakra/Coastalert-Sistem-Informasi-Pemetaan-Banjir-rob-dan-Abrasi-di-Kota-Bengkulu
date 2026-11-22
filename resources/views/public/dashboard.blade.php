@@ -60,12 +60,6 @@
   </main>
 @endsection
 
-@section('footer')
-  <footer>
-    <p>&copy; {{ date('Y') }} CoastAlert — Sistem Informasi Geografis Pesisir Kota Bengkulu.</p>
-  </footer>
-@endsection
-
 @section('scripts')
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <script type="module" src="{{ asset('js/dashboard.js?v=10') }}"></script>

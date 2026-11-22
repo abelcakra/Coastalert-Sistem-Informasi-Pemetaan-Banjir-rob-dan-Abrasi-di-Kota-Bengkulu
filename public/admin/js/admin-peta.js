@@ -25,6 +25,7 @@ import {
   perbaruiVisibilitasLayer,
 } from '../../js/peta-common.js?v=1';
 import {
+  LABEL_STATUS,
   api,
   badgeJenis,
   badgeKategori,
@@ -205,7 +206,8 @@ function gambarLaporan(rows) {
   indeksLaporan = new Map();
   for (const r of rows) {
     const jenis = normalJenis(r.jenis);
-    const judul = `Laporan warga — ${labelJenis(jenis)}`;
+    const status = r.status || 'diverifikasi';
+    const judul = `Laporan Warga | ${labelJenis(jenis)} | ${LABEL_STATUS[status] || status}`;
     const penanda = L.marker([r.lat, r.lng], {
       icon: buatIkon(r, true),
       riseOnHover: true,

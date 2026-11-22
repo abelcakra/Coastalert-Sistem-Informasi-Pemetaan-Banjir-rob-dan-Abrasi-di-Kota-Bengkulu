@@ -17,7 +17,7 @@ let sudahDibuka = false;
 /* ---------------- Struktur widget ---------------- */
 const tombol = document.createElement('button');
 tombol.className = 'chat-tombol';
-tombol.title = 'Tanya HARA — High Automated Risk Abrasive and Coast';
+tombol.title = 'Tanya HARA, High Automated Risk Abrasive and Coast';
 tombol.setAttribute('aria-label', 'Buka layanan informasi HARA');
 tombol.innerHTML = `
   <svg class="ikon-buka" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -37,7 +37,7 @@ panel.innerHTML = `
     <img class="chat-mark" src="/img/logo-mark.png" alt="" />
     <div class="chat-identitas">
       <strong title="High Automated Risk Abrasive and Coast">HARA</strong>
-      <span class="chat-status">Layanan informasi — siap membantu</span>
+      <span class="chat-status">Layanan informasi siap membantu</span>
     </div>
     <button type="button" class="chat-tombol-tutup" title="Tutup" aria-label="Tutup chat">&times;</button>
   </header>
@@ -111,8 +111,8 @@ function aturSibuk(nilai) {
 /** Perbarui indikator kesiapan layanan Ollama di kepala panel. */
 function aturStatusLayanan(siap) {
   statusLayanan.textContent = siap
-    ? 'Layanan informasi — siap membantu'
-    : 'Layanan informasi — sedang tidak tersedia';
+    ? 'Layanan informasi siap membantu'
+    : 'Layanan informasi sedang tidak tersedia';
   statusLayanan.classList.toggle('offline', !siap);
 }
 
@@ -142,7 +142,7 @@ function bukaPanel() {
     sudahDibuka = true;
     tambahPesan(
       'robot',
-      'Halo! Saya **HARA** — High Automated Risk Abrasive and Coast, asisten informasi situs CoastAlert.\n\nSaya bisa membantu Anda:\n- Mencari tahu titik rawan **banjir rob & abrasi** di pesisir Kota Bengkulu\n- Menjelaskan cara membaca **peta** dan **statistik**\n- Mengarahkan cara **melaporkan kejadian** di sekitar Anda\n\nSilakan tulis pertanyaan, atau pilih salah satu contoh di bawah.'
+      'Halo! Saya **HARA**, High Automated Risk Abrasive and Coast, asisten informasi CoastAlert. Saya bisa membantu Anda mencari titik rawan **banjir rob dan abrasi** di pesisir Kota Bengkulu, menjelaskan cara membaca **peta** dan **statistik**, serta mengarahkan cara **melaporkan kejadian** di sekitar Anda.\n\nSilakan tulis pertanyaan atau pilih salah satu contoh di bawah.'
     );
   }
   input.focus();

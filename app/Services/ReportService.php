@@ -291,6 +291,7 @@ class ReportService
                         'nama' => $nama,
                         'kecamatan' => $kecamatan,
                         'jenis' => $laporan->jenis,
+                        'jenisAncaman' => Legacy::jenisAncaman($laporan->jenis),
                         'kategori' => null,
                         'statusKoordinat' => 'perkiraan',
                         'lat' => $lat,
@@ -309,6 +310,12 @@ class ReportService
                     ]);
 
                     $spotDibuat = true;
+                } else {
+                    $ancamanBaku = Legacy::jenisAncaman($laporan->jenis, $spot->jenisAncaman);
+                    if ($spot->jenisAncaman !== $ancamanBaku) {
+                        $spot->update(['jenisAncaman' => $ancamanBaku, 'updatedAt' => now()]);
+                        $spot->refresh();
+                    }
                 }
             }
 
