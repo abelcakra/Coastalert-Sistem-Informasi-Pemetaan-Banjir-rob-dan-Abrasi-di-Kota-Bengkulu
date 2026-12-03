@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class ImportController extends Controller
 {
-    public function __construct(private readonly ImportService $import)
-    {
-    }
+    public function __construct(private readonly ImportService $import) {}
 
     public function geojson(ImportRequest $request): JsonResponse
     {

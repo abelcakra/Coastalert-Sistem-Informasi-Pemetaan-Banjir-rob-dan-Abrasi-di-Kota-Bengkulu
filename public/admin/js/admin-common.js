@@ -1,6 +1,3 @@
-/**
- * admin-common.js - Fungsi & komponen bersama seluruh halaman admin.
- */
 import {
   api,
   auth,
@@ -16,12 +13,8 @@ import {
 
 export { api, auth, esc, format, isiSelect, toast, WARNA_ABRASI, WARNA_ROB, warnaTitik };
 
-/** Ukuran penanda pada peta admin (memakai rumus yang sama dengan peta publik). */
 export const radiusPeta = radiusTitik;
 
-/* ---------------- Palet bersama halaman admin ----------------
-   Kategori hanya menunjukkan jenis ancaman; kerawanan hanya menunjukkan
-   klasifikasi risiko. Keduanya sengaja tidak memakai warna status laporan. */
 export const WARNA_KATEGORI = {
   rob: '#1685C5',
   abrasi: '#D8C08A',
@@ -39,7 +32,6 @@ export const warnaKategori = (jenis) =>
 export const warnaRisiko = (kategori) =>
   WARNA_RISIKO[kategori] || '#627983';
 
-/* ---------------- Label & warna status ---------------- */
 export const LABEL_STATUS = {
   pending: 'Menunggu',
   diverifikasi: 'Terverifikasi',
@@ -104,11 +96,9 @@ export const labelTanggal = (teks) => {
   return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
 };
 
-/** Format pasangan koordinat laporan; pemisah dapat disesuaikan dengan tata letak. */
 export const formatKoordinat = (lat, lng, { desimal = 5, pemisah = ', ' } = {}) =>
   `${Number(lat).toFixed(desimal)}${pemisah}${Number(lng).toFixed(desimal)}`;
 
-/* ---------------- Ikon SVG (tanpa emoji) ---------------- */
 const svgIkon = (isi, ukuran = 17) =>
   `<svg viewBox="0 0 24 24" width="${ukuran}" height="${ukuran}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${isi}</svg>`;
 
@@ -142,16 +132,14 @@ const IKON = {
   ),
 };
 
-/* ---------------- Menu navbar ---------------- */
 const MENU = [
-  { href: '/admin/dashboard',    teks: 'Dashboard'           },
-  { href: '/admin/peta',         teks: 'Peta Interaktif'     },
-  { href: '/admin/data-laporan', teks: 'Data Laporan'        },
-  { href: '/admin/verifikasi',   teks: 'Verifikasi Laporan',  badge: true },
-  { href: '/admin/titik',        teks: 'Kelola Titik Lokasi' },
+  { href: '/admin/dashboard', teks: 'Dashboard' },
+  { href: '/admin/peta', teks: 'Peta Interaktif' },
+  { href: '/admin/data-laporan', teks: 'Data Laporan' },
+  { href: '/admin/verifikasi', teks: 'Verifikasi Laporan', badge: true },
+  { href: '/admin/titik', teks: 'Kelola Titik Lokasi' },
 ];
 
-/** Gambar navbar horizontal baru sesuai desain dashboard. */
 export function pasangLayout({ aktif, judul, subjudul } = {}) {
   const navbar = document.getElementById('navbarAdmin');
   if (!navbar) return;
@@ -192,7 +180,6 @@ export function pasangLayout({ aktif, judul, subjudul } = {}) {
 
   document.getElementById('keluarNavbar')?.addEventListener('click', keluar);
 
-  // Sisipkan page header (judul + subjudul) bila belum ada di halaman
   if (judul && !document.querySelector('.db-page-header')) {
     const wadah = document.querySelector('.db-wrapper, .admin-isi');
     if (wadah) {
@@ -208,7 +195,6 @@ export function pasangLayout({ aktif, judul, subjudul } = {}) {
   }
 }
 
-/** Pindah ke halaman login memakai animasi perpindahan halaman. */
 function keLogin() {
   if (window.transisiKe) window.transisiKe('/admin/login');
   else location.replace('/admin/login');
@@ -218,13 +204,12 @@ async function keluar() {
   try {
     await api('/api/admin/logout', { method: 'POST', auth: true });
   } catch {
-    /* abaikan */
+    // Abaikan kesalahan jaringan saat logout.
   }
   auth.hapus();
   keLogin();
 }
 
-/** Perbarui badge jumlah laporan menunggu verifikasi di navbar. */
 export async function perbaruiBadgePending() {
   const el = document.getElementById('badgePending');
   if (!el) return;
@@ -233,14 +218,10 @@ export async function perbaruiBadgePending() {
     el.textContent = data.length;
     el.style.display = data.length ? 'inline-block' : 'none';
   } catch {
-    /* abaikan */
+    // Abaikan jika gagal memuat badge pending.
   }
 }
 
-/**
- * Pastikan pengguna sudah login. Mengembalikan true bila boleh lanjut.
- * Bila token tidak ada/tidak valid, diarahkan ke halaman login.
- */
 export async function wajibLogin() {
   if (!auth.ada()) {
     keLogin();
@@ -256,7 +237,6 @@ export async function wajibLogin() {
   }
 }
 
-/** Modal sederhana: tampilkan / sembunyikan. */
 export function pasangModal(idLatar) {
   const latar = document.getElementById(idLatar);
   if (!latar) return { buka: () => {}, tutup: () => {} };
@@ -275,11 +255,9 @@ export function pasangModal(idLatar) {
   };
 }
 
-/** Peta mini Leaflet di dalam modal detail. */
 export function petaMini(idWadah, lat, lng, warna = WARNA_KATEGORI.rob) {
   const el = document.getElementById(idWadah);
   if (!el || typeof L === 'undefined') return;
-  // hancurkan peta sebelumnya bila ada
   if (el._petaLeaflet) el._petaLeaflet.remove();
   const peta = L.map(el, { zoomControl: false, attributionControl: false, dragging: false }).setView(
     [lat, lng],

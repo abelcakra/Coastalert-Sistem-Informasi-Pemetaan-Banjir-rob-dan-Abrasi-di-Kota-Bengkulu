@@ -6,10 +6,7 @@ use App\Support\Lokasi;
 use RuntimeException;
 
 /**
- * Point-in-polygon check against the official Kota Bengkulu boundary.
- *
- * This is a direct PHP port of the legacy ray-casting implementation,
- * including hole handling, MultiPolygon support and edge tolerance.
+ * Pemeriksaan titik koordinat terhadap poligon batas Kota Bengkulu.
  */
 class WilayahService
 {

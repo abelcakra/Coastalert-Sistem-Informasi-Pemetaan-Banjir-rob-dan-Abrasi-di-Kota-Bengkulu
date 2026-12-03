@@ -1,7 +1,3 @@
-/**
- * admin-data-laporan.js - Halaman data laporan admin.
- * Menampilkan seluruh laporan (terverifikasi & menunggu) beserta detailnya.
- */
 import {
   badgeJenis,
   badgeStatus,
@@ -19,7 +15,6 @@ import { muatLaporanAdmin } from './admin-laporan-common.js?v=2';
 let semuaLaporan = [];
 const modal = pasangModal('modalDetail');
 
-/* ---------------- Ringkasan ---------------- */
 function gambarRingkasan(rows) {
   const hitung = (status) => rows.filter((r) => r.status === status).length;
   document.getElementById('jmlSemua').textContent = rows.length;
@@ -30,7 +25,6 @@ function gambarRingkasan(rows) {
   document.getElementById('jmlAbrasi').textContent = rows.filter((r) => r.jenis === 'abrasi').length;
 }
 
-/* ---------------- Tabel ---------------- */
 function terapkanFilter() {
   const status = document.getElementById('filterStatus').value;
   const cari = document.getElementById('cariLaporan').value.trim().toLowerCase();
@@ -72,7 +66,6 @@ function terapkanFilter() {
     .join('');
 }
 
-/* ---------------- Detail ---------------- */
 function bukaDetail(id) {
   const r = semuaLaporan.find((x) => x.id === id);
   if (!r) return;
@@ -116,7 +109,6 @@ function bukaDetail(id) {
   petaMini('petaDetail', r.lat, r.lng, warnaKategori(r.jenis));
 }
 
-/* ---------------- Kejadian ---------------- */
 document.getElementById('filterStatus').addEventListener('change', terapkanFilter);
 
 let timerCari = null;
@@ -130,7 +122,6 @@ document.getElementById('tabelLaporan').addEventListener('click', (e) => {
   if (id) bukaDetail(id);
 });
 
-/* ---------------- Muat ---------------- */
 async function muat() {
   const data = await muatLaporanAdmin();
   if (!data) return;
@@ -147,7 +138,6 @@ async function muat() {
   });
   muat();
 
-  // Buka detail otomatis bila ada parameter ?fokus=id
   const fokus = new URLSearchParams(location.search).get('fokus');
   if (fokus) {
     const cek = setInterval(() => {

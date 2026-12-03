@@ -7,9 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Symfony\Component\HttpFoundation\Response;
 
-/**
- * Legacy-compatible rate limiter with the same response envelope and headers.
- */
 class ApiRateLimiter
 {
     /** @var array<string, string> */

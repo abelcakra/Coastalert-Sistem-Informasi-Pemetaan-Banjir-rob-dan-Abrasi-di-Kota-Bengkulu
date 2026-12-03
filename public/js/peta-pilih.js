@@ -1,27 +1,8 @@
-/**
- * peta-pilih.js - Helper bersama pemilih lokasi Leaflet.
- *
- * Bagian yang sama antara form laporan publik dan form titik admin:
- * membuat peta OSM, penanda yang dapat digeser, klik peta, dan tombol
- * "lokasi saya". Penyimpanan koordinat tetap ditangani callback masing-masing
- * halaman karena publik memakai objek koordinat + info teks, sedangkan admin
- * memakai input tLat/tLng dan opsi geser peta.
- */
 import { toast } from './common.js';
 import { ATRIBUSI, URL_OSM } from './peta-common.js?v=1';
 
 export const PUSAT_PILIH = [-3.785, 102.26];
 
-/**
- * Pasang peta pemilih lokasi pada elemen dan tombol yang diberikan.
- *
- * @param {object} opsi
- * @param {string} opsi.idPeta ID elemen wadah peta.
- * @param {string} opsi.idTombolLokasi ID tombol geolokasi.
- * @param {(lat: number, lng: number) => void} opsi.onPilih Dipanggil setiap
- *   koordinat berubah dari klik peta, geser penanda, atau geolokasi.
- * @returns {{ peta: L.Map, pilih: Function, hapusPenanda: Function }}
- */
 export function buatPemilihLokasi({ idPeta, idTombolLokasi, onPilih }) {
   const peta = L.map(idPeta).setView(PUSAT_PILIH, 12);
   L.tileLayer(URL_OSM, {

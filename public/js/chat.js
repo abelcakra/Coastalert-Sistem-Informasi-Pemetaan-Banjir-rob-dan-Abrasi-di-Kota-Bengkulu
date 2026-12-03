@@ -1,20 +1,11 @@
-/**
- * chat.js - Widget asisten informasi HARA (High Automated Risk Abrasive and Coast).
- *
- * Menampilkan tombol mengambang di semua halaman publik; percakapan
- * diteruskan ke POST /api/chat (yang meneruskan ke Ollama lokal) dan
- * jawaban tampil bertahap mengikuti streaming NDJSON.
- */
 import { esc } from './common.js';
 
 const MAKS_RIWAYAT = 8;
 
-/** Riwayat percakapan sesi ini: { role: 'user' | 'assistant', content } */
 const riwayat = [];
-let sibuk = false; // true selama menunggu balasan
+let sibuk = false;
 let sudahDibuka = false;
 
-/* ---------------- Struktur widget ---------------- */
 const tombol = document.createElement('button');
 tombol.className = 'chat-tombol';
 tombol.title = 'Tanya HARA, High Automated Risk Abrasive and Coast';
@@ -69,8 +60,6 @@ const tombolKirim = panel.querySelector('.chat-kirim');
 const tombolTutup = panel.querySelector('.chat-tombol-tutup');
 const statusLayanan = panel.querySelector('.chat-status');
 
-/* ---------------- Bantu tampilan ---------------- */
-/** Ubah teks balasan (teks biasa + **tebal**) menjadi HTML aman. */
 function rapikan(teks) {
   return esc(teks)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -81,7 +70,6 @@ function geserKeBawah() {
   areaPesan.scrollTop = areaPesan.scrollHeight;
 }
 
-/** Tambah gelembung pesan; kembalikan elemennya agar bisa diperbarui. */
 function tambahPesan(peran, teks = '', kelasTambahan = '') {
   const el = document.createElement('div');
   el.className = `pesan ${peran === 'user' ? 'pengguna' : 'robot'}${kelasTambahan ? ` ${kelasTambahan}` : ''}`;
@@ -91,7 +79,6 @@ function tambahPesan(peran, teks = '', kelasTambahan = '') {
   return el;
 }
 
-/** Gelembung indikator "sedang menulis…" */
 function tambahMenulis() {
   const el = document.createElement('div');
   el.className = 'pesan robot menulis';
@@ -108,7 +95,6 @@ function aturSibuk(nilai) {
   if (!nilai) input.focus();
 }
 
-/** Perbarui indikator kesiapan layanan Ollama di kepala panel. */
 function aturStatusLayanan(siap) {
   statusLayanan.textContent = siap
     ? 'Layanan informasi siap membantu'
@@ -118,7 +104,6 @@ function aturStatusLayanan(siap) {
 
 let cekStatusTerakhir = 0;
 
-/** Tanyakan status Ollama ke server, paling sering sekali per menit. */
 async function periksaStatusLayanan() {
   if (Date.now() - cekStatusTerakhir < 60000) return;
   cekStatusTerakhir = Date.now();
@@ -133,7 +118,6 @@ async function periksaStatusLayanan() {
   }
 }
 
-/* ---------------- Alur percakapan ---------------- */
 function bukaPanel() {
   panel.hidden = false;
   tombol.classList.add('aktif');
@@ -153,7 +137,6 @@ function tutupPanel() {
   tombol.classList.remove('aktif');
 }
 
-/** Kirim pesan ke /api/chat dan tampilkan balasan bertahap. */
 async function kirimPesan(teks) {
   const pesan = teks.trim();
   if (!pesan || sibuk) return;
@@ -185,7 +168,6 @@ async function kirimPesan(teks) {
       throw err;
     }
 
-    // Baca streaming NDJSON dari Ollama baris per baris.
     const pembaca = res.body.getReader();
     const dekoder = new TextDecoder();
     let sisa = '';
@@ -196,7 +178,7 @@ async function kirimPesan(teks) {
       sisa += dekoder.decode(value, { stream: true });
 
       const baris = sisa.split('\n');
-      sisa = baris.pop(); // simpan potongan baris terakhir yang belum lengkap
+      sisa = baris.pop();
 
       for (const satu of baris) {
         if (!satu.trim()) continue;
@@ -245,7 +227,6 @@ async function kirimPesan(teks) {
   }
 }
 
-/* ---------------- Kejadian ---------------- */
 tombol.addEventListener('click', () => (panel.hidden ? bukaPanel() : tutupPanel()));
 tombolTutup.addEventListener('click', tutupPanel);
 
@@ -265,7 +246,6 @@ input.addEventListener('keydown', (e) => {
   }
 });
 
-// Tinggi kolom input mengikuti isi (maks 3 baris).
 input.addEventListener('input', () => {
   input.style.height = 'auto';
   input.style.height = `${Math.min(input.scrollHeight, 96)}px`;

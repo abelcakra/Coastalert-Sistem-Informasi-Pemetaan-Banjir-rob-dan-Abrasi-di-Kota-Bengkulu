@@ -1,14 +1,9 @@
-/* ============================================================
-   CoastAlert - Gaya tampilan
-   ============================================================ */
 :root {
-  /* ===== Palet utama CoastAlert ===== */
   --ocean-navy: #123F5A;
   --coastal-blue: #256486;
   --sea-mist: #E1EEF3;
   --sand-beige: #EFE8D1;
 
-  /* ===== Warna aksen dan kartu ===== */
   --mint-green: #E5F4F1;
   --sea-teal: #449B94;
   --soft-coral-tint: #F8EEED;
@@ -16,7 +11,6 @@
   --sage-neutral: #F1F2EA;
   --slate-gray: #627983;
 
-  /* ===== Nuansa turunan (hover, teks, garis) ===== */
   --coastal-blue-dark: #1B4E6B;
   --sea-teal-dark: #357C76;
   --coral-dark: #B26463;
@@ -26,21 +20,17 @@
   --border-soft: #D6E2E4;
   --white: #FFFFFF;
 
-  /* Primary */
   --primary-navy: var(--ocean-navy);
   --primary-blue: var(--coastal-blue);
 
-  /* Neutrals */
   --bg-light: var(--sea-mist);
   --border-color: var(--border-soft);
   --text-dark: var(--ocean-navy);
   --text-muted: var(--slate-gray);
 
-  /* Hazards */
   --hazard-rob: #1685C5;
   --hazard-abrasi: #D8C08A;
 
-  /* Status Badges */
   --status-pending-bg: var(--sand-beige);
   --status-pending-text: var(--sand-dark);
   --status-approved-bg: var(--mint-green);
@@ -48,17 +38,15 @@
   --status-rejected-bg: var(--soft-coral-tint);
   --status-rejected-text: var(--coral-dark);
 
-  /* Navbar */
   --navbar-bg: var(--ocean-navy);
 
-  /* Backward Compatibility Tokens */
   --biru-900: var(--ocean-navy);
   --biru-800: var(--coastal-blue);
   --biru-700: var(--coastal-blue-dark);
   --biru-600: var(--coastal-blue);
   --biru-500: var(--sea-teal);
   --biru-100: var(--sea-mist);
-  --biru-50:  var(--sea-mist);
+  --biru-50: var(--sea-mist);
   --oranye-600: var(--coral-dark);
   --oranye-500: var(--coral);
   --merah-600: var(--coral-dark);
@@ -92,7 +80,6 @@ a {
   color: var(--primary-blue);
 }
 
-/* ---------------- Navigasi ---------------- */
 .navbar {
   background: var(--navbar-bg);
   color: var(--putih);
@@ -115,14 +102,12 @@ a {
   flex-shrink: 0;
 }
 
-/* Logo gambar putih */
 .navbar .brand .logo-img {
   height: 36px;
   width: auto;
   display: block;
 }
 
-/* Fallback teks small (tersembunyi bila pakai logo img) */
 .navbar .brand small { display: none; }
 
 .navbar nav {
@@ -154,7 +139,6 @@ a {
   font-weight: 600;
 }
 
-/* ---------------- Tata letak ---------------- */
 .halaman {
   max-width: 1200px;
   margin: 0 auto;
@@ -175,7 +159,6 @@ a {
   font-size: 0.95rem;
 }
 
-/* Tata letak peta publik: panel filter di atas + peta mengisi sisa layar */
 body.halaman-peta-publik {
   min-height: 100vh;
   display: flex;
@@ -321,7 +304,6 @@ body.halaman-peta-publik {
   background: var(--biru-100);
 }
 
-/* ---------------- Kartu ---------------- */
 .kartu {
   background: var(--putih);
   border-radius: var(--radius);
@@ -346,7 +328,6 @@ body.halaman-peta-publik {
   display: inline-block;
 }
 
-/* ---------------- Formulir ---------------- */
 label {
   display: block;
   font-size: 0.82rem;
@@ -424,7 +405,6 @@ textarea {
   accent-color: var(--biru-600);
 }
 
-/* ---------------- Tombol ---------------- */
 .tombol {
   display: inline-flex;
   align-items: center;
@@ -491,7 +471,6 @@ textarea {
   cursor: not-allowed;
 }
 
-/* ---------------- Statistik ---------------- */
 .stat {
   background: var(--sage-neutral);
   border-radius: var(--radius);
@@ -538,7 +517,6 @@ textarea {
   border-left-color: var(--sea-teal);
 }
 
-/* ---------------- Tabel ---------------- */
 .tabel-bungkus {
   overflow-x: auto;
 }
@@ -571,7 +549,6 @@ tbody tr:hover {
   background: var(--biru-50);
 }
 
-/* ---------------- Label / badge ---------------- */
 .badge {
   display: inline-block;
   padding: 0.15rem 0.55rem;
@@ -614,7 +591,6 @@ tbody tr:hover {
   color: var(--status-rejected-text);
 }
 
-/* ---------------- Legenda ---------------- */
 .legenda {
   display: flex;
   flex-direction: column;
@@ -638,24 +614,16 @@ tbody tr:hover {
   flex-shrink: 0;
 }
 
-/* ---------------- Peta Leaflet ---------------- */
-/*
- * Di layar dengan devicePixelRatio pecahan (mis. 125%/150%), sambungan tile
- * kadang tampil sebagai garis putih tipis. Outline transparan memperluas area
- * gambar tile satu piksel sehingga garis tersebut tertutup tanpa mengubah
- * posisi, data, atau interaksi peta.
- */
+/* Tambah outline transparan agar celah antar tile pada DPI pecahan tidak terlihat. */
 .leaflet-tile {
   outline: 1px solid transparent;
 }
 
-/* Popup harus berada di atas tombol Filter/kontrol peta agar judulnya tidak
- * tertutup saat popup dibuka di dekat tepi atas. */
+/* Pastikan popup berada di atas kontrol filter peta. */
 .leaflet-popup-pane {
   z-index: 950;
 }
 
-/* ---------------- Popup peta ---------------- */
 .popup-judul {
   font-weight: 700;
   color: var(--biru-900);
@@ -722,8 +690,6 @@ tbody tr:hover {
   margin: 0.7rem 0.8rem;
   line-height: 1.45;
   max-width: min(340px, calc(100vw - 40px));
-  /* Sisakan ruang untuk bilah navigasi, tombol peta, dan tombol bantuan
-   * mengambang di kanan bawah agar isi popup tidak tertutup. */
   max-height: min(70vh, 430px, calc(100vh - 300px));
   overflow-x: hidden;
   overflow-y: auto;
@@ -732,7 +698,6 @@ tbody tr:hover {
   overscroll-behavior: contain;
 }
 
-/* ---------------- Notifikasi ---------------- */
 #toast {
   position: fixed;
   bottom: 1.5rem;
@@ -760,9 +725,6 @@ tbody tr:hover {
   background: var(--merah-600);
 }
 
-/* ---------------- Wadah grafik (tinggi tetap) ----------------
-   Chart.js dengan maintainAspectRatio:false membutuhkan wadah
-   yang tingginya pasti, agar kanvas tidak membesar tak terkendali. */
 .grafik-kotak {
   position: relative;
   width: 100%;
@@ -780,7 +742,6 @@ tbody tr:hover {
   height: 100% !important;
 }
 
-/* ---------------- Peta lain ---------------- */
 .peta-pilih {
   height: 340px;
   border-radius: var(--radius);
@@ -806,7 +767,6 @@ tbody tr:hover {
   color: var(--abu-500);
 }
 
-/* ---------------- Kotak kode laporan ---------------- */
 .kotak-kode {
   margin-top: 0.9rem;
   padding: 0.7rem 0.9rem;
@@ -828,7 +788,6 @@ tbody tr:hover {
   font-weight: 600;
 }
 
-/* ---------------- Footer ---------------- */
 footer {
   text-align: center;
   padding: 1.25rem;
@@ -838,7 +797,6 @@ footer {
   background: var(--putih);
 }
 
-/* ---------------- Responsif ---------------- */
 @media (max-width: 980px) {
   .peta {
     min-height: 60vh;
@@ -874,11 +832,6 @@ footer {
   }
 }
 
-/* ============================================================
-   Animasi perpindahan halaman (dipakai situs publik & admin)
-   - Masuk: halaman muncul halus (fade + geser naik sedikit)
-   - Keluar: dipicu transisi.js saat tautan internal diklik
-   ============================================================ */
 @keyframes halaman-masuk {
   from {
     opacity: 0;
@@ -910,7 +863,6 @@ body.ca-halaman-keluar {
   pointer-events: none;
 }
 
-/* Hormati pengaturan "kurangi gerakan" pada sistem operasi */
 @media (prefers-reduced-motion: reduce) {
   body,
   body.ca-halaman-keluar {

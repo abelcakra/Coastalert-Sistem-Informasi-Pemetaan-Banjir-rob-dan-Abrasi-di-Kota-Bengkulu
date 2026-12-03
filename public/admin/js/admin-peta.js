@@ -1,13 +1,3 @@
-/**
- * admin-peta.js - Peta interaktif admin.
- * Menampilkan kategori bencana & tingkat kerawanan pada peta, lengkap dengan filter.
- *
- * Bentuk penanda : lingkaran = data kejadian, belah ketupat = laporan warga
- * Warna isi      : kategori bencana (rob biru, abrasi pasir)
- * Ikon penanda   : ikon bersama peta publik (rob/abrasi)
- * Cincin penanda : tingkat kerawanan (Rendah/Sedang/Tinggi)
- * Ukuran penanda : luas area terdampak
- */
 import { buatLayerGea } from '../../js/layer-gea.js';
 import {
   ATRIBUSI,
@@ -45,14 +35,13 @@ let layerGea = null;
 const lapisan = { rob: null, abrasi: null, laporan: null };
 let semuaTitik = [];
 let semuaLaporan = [];
-let indeksPenanda = new Map(); // id titik -> layer penanda
-let indeksLaporan = new Map(); // id laporan -> layer penanda laporan
+let indeksPenanda = new Map();
+let indeksLaporan = new Map();
 let ukuranPenanda;
 let buatIkon;
 let jagaPopupDalamPeta;
 let pastikanZoomPopup;
 
-/* ---------------- Inisialisasi peta ---------------- */
 function siapkanPeta() {
   peta = L.map('petaAdmin', {
     zoomControl: true,
@@ -67,10 +56,6 @@ function siapkanPeta() {
     .on('tileerror', () => toast('Peta dasar gagal dimuat. Periksa koneksi internet.', 'gagal'))
     .addTo(peta);
 
-  /*
-   * Semua pin langsung ditampilkan sebagai penanda individual, tanpa klaster
-   * bernomor. Sebaran data sudah terlihat sejak tampilan awal.
-   */
   lapisan.rob = L.layerGroup().addTo(peta);
   lapisan.abrasi = L.layerGroup().addTo(peta);
   lapisan.laporan = L.layerGroup().addTo(peta);
@@ -91,7 +76,6 @@ function siapkanPeta() {
   setTimeout(() => peta.invalidateSize(), 150);
 }
 
-/* ---------------- Penanda ---------------- */
 function popupTitik(s) {
   const detail =
     s.jenis === 'rob'
@@ -181,8 +165,6 @@ function gambarTitik(rows) {
   }
 }
 
-/* Ukuran ikon mengikuti zoom: titik mini saat jauh, pin penuh saat dekat.
- * Koordinat data tetap, hanya tampilan penanda yang menyesuaikan. */
 function perbaruiUkuranPenanda() {
   for (const s of semuaTitik) {
     const penanda = indeksPenanda.get(s.id);
@@ -221,7 +203,6 @@ function gambarLaporan(rows) {
   }
 }
 
-/* ---------------- Daftar titik ---------------- */
 function gambarDaftar(rows) {
   const wadah = document.getElementById('daftarTitik');
   document.getElementById('jumlahTitik').textContent = `(${rows.length})`;
@@ -257,8 +238,6 @@ function bukaTitik(s) {
   const target = indeksPenanda.get(s.id);
   if (!target) return;
 
-  // Jalankan klik pada elemen penanda agar popup terbuka lewat jalur yang
-  // sama dengan klik langsung di peta; posisinya dirapikan oleh popupopen.
   pastikanZoomPopup();
   peta.panInside(target.getLatLng(), { padding: [48, 48], animate: false });
   const elemen = target.getElement();
@@ -266,14 +245,12 @@ function bukaTitik(s) {
   else target.openPopup();
 }
 
-/* ---------------- Filter ---------------- */
 function terapkanFilter() {
   const hasil = filterTitik(semuaTitik, bacaFilter());
   gambarTitik(hasil);
   gambarDaftar(hasil);
 }
 
-/* ---------------- Muat data ---------------- */
 async function muat() {
   try {
     const [spots, laporan] = await Promise.all([
@@ -295,7 +272,6 @@ async function muat() {
     gambarLaporan(laporan.data || []);
 
     if (semuaTitik.length) {
-      // Fokus ke seluruh sebaran data, bukan hanya sebagian koridor pesisir.
       const batasData = L.latLngBounds(semuaTitik.map((s) => [s.lat, s.lng]));
       peta.fitBounds(batasData.pad(0.08), { padding: [24, 24], maxZoom: 13 });
     }
@@ -305,7 +281,6 @@ async function muat() {
   }
 }
 
-/* ---------------- Kejadian ---------------- */
 document.getElementById('filterJenis').addEventListener('change', terapkanFilter);
 document.getElementById('filterKecamatan').addEventListener('change', terapkanFilter);
 document.querySelectorAll('.filter-kategori').forEach((c) => c.addEventListener('change', terapkanFilter));
@@ -333,7 +308,6 @@ document.getElementById('layerGea').addEventListener('change', (e) => {
   else layerGea?.nonaktifkan();
 });
 
-/* ---------------- Mulai ---------------- */
 (async () => {
   if (!(await wajibLogin())) return;
   pasangLayout({

@@ -9,9 +9,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class EnsureAdminToken
 {
-    public function __construct(private readonly AdminAuthService $auth)
-    {
-    }
+    public function __construct(private readonly AdminAuthService $auth) {}
 
     public function handle(Request $request, Closure $next): Response
     {

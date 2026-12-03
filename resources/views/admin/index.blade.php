@@ -8,10 +8,7 @@
 @endsection
 
 @section('content')
-  <!-- ===== KONTEN UTAMA ===== -->
   <div class="db-wrapper">
-
-    <!-- Page header -->
     <div class="db-page-header">
       <div>
         <h1 class="db-page-title">Dashboard</h1>
@@ -19,10 +16,8 @@
       </div>
     </div>
 
-    <!-- ===== KARTU RINGKASAN ===== -->
     <div class="db-stat-grid" id="kartuRingkasan"></div>
 
-    <!-- ===== STATISTIK ZONA BAHAYA ===== -->
     <div class="db-card" style="margin-bottom:1rem">
       <div class="db-card-header">
         <h2 class="db-card-title">Zona Bahaya</h2>
@@ -32,10 +27,7 @@
       </div>
     </div>
 
-    <!-- ===== BARIS GRAFIK UTAMA ===== -->
     <div class="db-chart-row">
-
-      <!-- Sebaran Kategori Bencana -->
       <div class="db-card db-card-donut">
         <div class="db-card-header">
           <h2 class="db-card-title">Sebaran Jenis Catatan</h2>
@@ -53,17 +45,14 @@
         </div>
       </div>
 
-      <!-- Tingkat Kerawanan Wilayah -->
       <div class="db-card db-card-risiko">
         <div class="db-card-header">
           <h2 class="db-card-title">Tingkat Kerawanan Wilayah</h2>
         </div>
         <div class="db-risiko-list" id="risikoList"></div>
       </div>
-
     </div>
 
-    <!-- ===== BARIS GRAFIK LANJUTAN ===== -->
     <div class="db-chart-row">
       <div class="db-card">
         <div class="db-card-header">
@@ -79,7 +68,6 @@
       </div>
     </div>
 
-    <!-- ===== TABEL LAPORAN TERVERIFIKASI ===== -->
     <div class="db-card">
       <div class="db-card-header db-card-header-flex">
         <div>
@@ -105,7 +93,6 @@
       </div>
     </div>
 
-    <!-- ===== TABEL LAPORAN TERBARU ===== -->
     <div class="db-card">
       <div class="db-card-header db-card-header-flex">
         <div>
@@ -130,8 +117,7 @@
         </table>
       </div>
     </div>
-
-  </div><!-- /db-wrapper -->
+  </div>
 @endsection
 
 @section('scripts')

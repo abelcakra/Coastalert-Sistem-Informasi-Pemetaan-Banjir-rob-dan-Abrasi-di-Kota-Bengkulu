@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class SpotController extends Controller
 {
-    public function __construct(private readonly SpotService $spots)
-    {
-    }
+    public function __construct(private readonly SpotService $spots) {}
 
     public function index(Request $request): JsonResponse
     {

@@ -107,7 +107,7 @@ class ChatService
                     flush();
                 }
             } catch (\Throwable) {
-                // Browser or Ollama closed the connection; nothing else to do.
+                // Koneksi ditutup oleh klien atau Ollama.
             }
         }, 200, [
             'Content-Type' => 'application/x-ndjson; charset=utf-8',

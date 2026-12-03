@@ -1,24 +1,16 @@
-/* ============================================================
-   map-publik.css — Gaya khusus halaman peta publik
-   CoastAlert  (melengkapi style.css)
-   ============================================================ */
-
 :root {
-  /* Warna jenis ancaman: hanya menunjukkan jenis, bukan risiko. */
   --ancaman-rob: #1685C5;
   --ancaman-abrasi: #D8C08A;
 
-  /* Warna tingkat kerawanan: sama dengan dashboard publik dan peta admin. */
   --risiko-rendah: #12821B;
   --risiko-sedang: #F5F728;
   --risiko-tinggi: #C83E4D;
 
-  /* Warna netral untuk bentuk sumber data. */
   --sumber-kejadian: #123F5A;
   --sumber-laporan: #627983;
 }
 
-/* Ikon SVG bersama; jangan display:none agar <use> tetap bekerja. */
+/* Disembunyikan tanpa display:none agar referensi <use> SVG tetap aktif. */
 .svg-sprite {
   position: absolute;
   width: 0;
@@ -26,7 +18,6 @@
   overflow: hidden;
 }
 
-/* ===== Layout fullscreen ===== */
 .halaman-peta-publik {
   height: 100vh;
   overflow: hidden;
@@ -42,7 +33,6 @@
   overflow: hidden;
 }
 
-/* ===== Peta canvas ===== */
 .peta-canvas {
   flex: 1 1 auto;
   width: 100%;
@@ -51,7 +41,6 @@
   background: var(--sea-mist);
 }
 
-/* ===== Tombol buka sidebar ===== */
 .btn-sidebar-toggle {
   position: absolute;
   top: 14px;
@@ -80,7 +69,6 @@
   display: none;
 }
 
-/* ===== Sidebar ===== */
 .peta-sidebar {
   position: absolute;
   top: 0;
@@ -102,7 +90,6 @@
   transform: translateX(0);
 }
 
-/* Header sidebar */
 .sidebar-header {
   display: flex;
   align-items: center;
@@ -139,7 +126,6 @@
   color: var(--ocean-navy);
 }
 
-/* Blok konten */
 .sidebar-blok {
   padding: 0.7rem 1rem 0;
 }
@@ -216,7 +202,6 @@
   padding-left: 2rem;
 }
 
-/* Checkbox grup */
 .sidebar-cek-grup {
   display: flex;
   flex-direction: column;
@@ -256,7 +241,6 @@
 .dot-risiko-sedang { background: var(--risiko-sedang); }
 .dot-risiko-tinggi { background: var(--risiko-tinggi); }
 
-/* Ikon mini untuk pilihan layer. */
 .mini-penanda {
   width: 17px;
   height: 17px;
@@ -292,20 +276,17 @@
   transform: rotate(-45deg);
 }
 
-/* Warna layer Zona Bahaya mengikuti klasifikasi raster GEA. */
 .dot-gea {
   background: linear-gradient(90deg, #12821b 0%, #f5f728 50%, #c83e4d 100%);
   border: 1px solid rgba(18, 63, 90, 0.15);
   box-sizing: border-box;
 }
 
-/* Overlay raster GEA lokal, di bawah marker tetapi di atas peta dasar. */
 .lapisan-gea {
   image-rendering: auto;
   pointer-events: none;
 }
 
-/* Tombol reset */
 .sidebar-reset {
   display: block;
   width: calc(100% - 2rem);
@@ -327,14 +308,12 @@
   border-color: var(--coral);
 }
 
-/* Divider */
 .sidebar-divider {
   height: 1px;
   background: var(--border-soft);
   margin: 0.8rem 1rem 0;
 }
 
-/* Daftar lokasi */
 .sidebar-daftar {
   flex: 1 1 auto;
   padding-bottom: 1rem;
@@ -472,14 +451,11 @@
   padding-top: 2px;
 }
 
-/* ===== Marker peta ===== */
-/* Warna badan marker = jenis ancaman; cincin luar = tingkat kerawanan. */
 .leaflet-div-icon.penanda-wadah {
   background: transparent;
   border: none;
 }
 
-/* Grup pin yang benar-benar bertumpuk. Angka = jumlah catatan di posisi itu. */
 .leaflet-div-icon.penanda-grup-wadah {
   background: transparent;
   border: none;
@@ -508,7 +484,6 @@
   filter: brightness(1.08);
 }
 
-/* Garis penghubung spiderfy; hanya visual, koordinat data tidak berubah. */
 .leaflet-cluster-spider-leg {
   stroke: rgba(18, 63, 90, 0.55);
   stroke-width: 2;
@@ -562,8 +537,6 @@
     0 2px 8px rgba(18, 63, 90, 0.3);
 }
 
-/* Zoom jauh: titik mini agar seluruh sebaran langsung terlihat tanpa klaster.
- * Cincin risiko tetap ada, tetapi lebih tipis supaya titik tidak saling menutupi. */
 .penanda.penanda-mini {
   border-width: 1px;
   box-shadow: 0 1px 3px rgba(18, 63, 90, 0.3);
@@ -591,7 +564,6 @@
     0 1px 3px rgba(18, 63, 90, 0.3);
 }
 
-/* Sumber laporan warga: bentuk belah ketupat, bukan lingkaran data kejadian. */
 .penanda-laporan {
   border-radius: 7px;
   transform: rotate(45deg);
@@ -601,7 +573,6 @@
   transform: rotate(-45deg);
 }
 
-/* ===== Badge popup ===== */
 .popup-badge-baris {
   display: flex;
   flex-wrap: wrap;
@@ -709,7 +680,6 @@
   border: 1px solid rgba(168, 141, 74, 0.4);
 }
 
-/* ===== Overlay mobile ===== */
 .sidebar-overlay {
   position: absolute;
   inset: 0;
@@ -724,9 +694,7 @@
   opacity: 1;
 }
 
-/* Saat popup detail terbuka, sembunyikan kontrol mengambang yang bisa
- * menutupi isi popup (legenda dan tombol chat). Kontrol muncul lagi setelah
- * popup ditutup. */
+/* Sembunyikan kontrol mengambang saat popup terbuka agar tidak menutupi isi popup. */
 body.popup-terbuka .peta-legenda,
 body.popup-terbuka .chat-tombol,
 body.popup-terbuka .chat-panel {
@@ -735,12 +703,11 @@ body.popup-terbuka .chat-panel {
   pointer-events: none;
 }
 
-/* ===== Legenda pojok kanan bawah ===== */
 .peta-legenda {
   position: absolute;
-  bottom: 96px; /* beri ruang untuk tombol chat di kanan bawah */
+  bottom: 96px;
   right: 14px;
-  z-index: 650; /* di atas marker, tetapi popup tetap bisa menutupi legenda */
+  z-index: 650;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -916,7 +883,6 @@ body.popup-terbuka .chat-panel {
 .legenda-cincin-sedang { border-color: var(--risiko-sedang); }
 .legenda-cincin-tinggi { border-color: var(--risiko-tinggi); }
 
-/* Gradien Zona Bahaya sesuai warna kelas raster GEA. */
 .legenda-gradien {
   height: 10px;
   border: 1px solid var(--border-soft);
@@ -942,7 +908,6 @@ body.popup-terbuka .chat-panel {
   line-height: 1.35;
 }
 
-/* ===== Responsif ===== */
 @media (max-width: 600px) {
   .peta-sidebar {
     width: 92vw;
@@ -980,7 +945,6 @@ body.popup-terbuka .chat-panel {
     padding: 0.35rem 0.6rem;
   }
 
-  /* Jangan biarkan tombol chat menutupi daftar lokasi saat panel terbuka. */
   .halaman-peta-publik.sidebar-terbuka .chat-tombol,
   .halaman-peta-publik.sidebar-terbuka .chat-panel {
     display: none;

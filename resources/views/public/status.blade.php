@@ -15,7 +15,6 @@
       <p>Lihat laporan yang dikirim melalui browser ini.</p>
     </div>
 
-    <!-- Pencarian kode laporan -->
     <form class="kartu status-cari" id="formCari" novalidate>
       <div class="baris">
         <label for="kodeLaporan">Cari Kode Laporan</label>
@@ -31,7 +30,6 @@
       <button type="submit" class="tombol" id="tombolCari">Cari</button>
     </form>
 
-    <!-- Riwayat laporan dari browser ini -->
     <h2 class="status-judul">Riwayat Laporan Anda</h2>
     <div class="kartu status-tabel">
       <div class="tabel-bungkus">

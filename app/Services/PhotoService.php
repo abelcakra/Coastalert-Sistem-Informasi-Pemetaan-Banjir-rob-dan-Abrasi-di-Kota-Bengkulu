@@ -61,9 +61,6 @@ class PhotoService
         return ['ok' => true, 'ekstensi' => self::EKSTENSI_SIMPAN[$formatDariMime]];
     }
 
-    /**
-     * @return string|null Public path like /uploads/laporan_...png.
-     */
     public function simpan(UploadedFile $file, ?string $ekstensi): ?string
     {
         if ($ekstensi === null) {

@@ -1,8 +1,3 @@
-/**
- * admin-dashboard.js - Dashboard utama admin.
- * Menampilkan ringkasan, donut jenis catatan, progress bar kerawanan,
- * grafik kecamatan & tren laporan, serta tabel laporan.
- */
 import {
   api,
   badgeJenis,
@@ -22,7 +17,6 @@ import { htmlStatistikGea } from '../../js/gea-stats.js?v=4';
 const WARNA = {
   rob: WARNA_KATEGORI.rob,
   abrasi: WARNA_KATEGORI.abrasi,
-  // Sand yang lebih gelap untuk garis tren agar tetap terbaca di latar putih.
   abrasiGaris: '#A88D4A',
   robAbrasi: '#627983',
   rendah: WARNA_RISIKO.Rendah,
@@ -36,7 +30,6 @@ const hancurkanGrafik = () => {
   grafik = [];
 };
 
-/* ───────────────── Kartu Stat ───────────────── */
 function ikonSvg(path, warna) {
   return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="${warna}"
     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
@@ -44,9 +37,9 @@ function ikonSvg(path, warna) {
 
 const IKON_STAT = {
   laporan: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>',
-  tunggu:  '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
-  cek:     '<path d="M20 6 9 17l-5-5"/>',
-  pin:     '<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  tunggu: '<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="10"/>',
+  cek: '<path d="M20 6 9 17l-5-5"/>',
+  pin: '<path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
 };
 
 function buatKartuStat({ label, nilai, ikonKey, ikonKelas }) {
@@ -70,17 +63,14 @@ function gambarGea(gea) {
 
 function gambarRingkasan(r) {
   document.getElementById('kartuRingkasan').innerHTML = [
-    buatKartuStat({ label: 'Catatan Sumber',        nilai: format.angka(r.totalCatatan),            ikonKey: 'pin',     ikonKelas: 'biru'   }),
-    buatKartuStat({ label: 'Kejadian Terverifikasi', nilai: format.angka(r.totalKejadianTerverifikasi), ikonKey: 'cek',     ikonKelas: 'hijau'  }),
-    buatKartuStat({ label: 'Laporan Warga',         nilai: format.angka(r.totalLaporan),            ikonKey: 'laporan', ikonKelas: 'hijau'  }),
-    buatKartuStat({ label: 'Menunggu Verifikasi',   nilai: format.angka(r.laporanPending),          ikonKey: 'tunggu',  ikonKelas: 'oranye' }),
+    buatKartuStat({ label: 'Catatan Sumber', nilai: format.angka(r.totalCatatan), ikonKey: 'pin', ikonKelas: 'biru' }),
+    buatKartuStat({ label: 'Kejadian Terverifikasi', nilai: format.angka(r.totalKejadianTerverifikasi), ikonKey: 'cek', ikonKelas: 'hijau' }),
+    buatKartuStat({ label: 'Laporan Warga', nilai: format.angka(r.totalLaporan), ikonKey: 'laporan', ikonKelas: 'hijau' }),
+    buatKartuStat({ label: 'Menunggu Verifikasi', nilai: format.angka(r.laporanPending), ikonKey: 'tunggu', ikonKelas: 'oranye' }),
   ].join('');
 }
 
-/* ───────────────── Donut Sebaran ───────────────── */
 function gambarDonut(perJenis) {
-  // Donut ini menghitung teks jenis ancaman persis dari sumber, bukan
-  // tingkat kerawanan. Contoh: "Abrasi dan Gelombang Ekstrim" tetap utuh.
   const dataSets = Object.entries(perJenis || {})
     .filter(([, nilai]) => Number(nilai) > 0)
     .map(([nama, nilai]) => ({
@@ -95,18 +85,16 @@ function gambarDonut(perJenis) {
 
   const total = dataSets.reduce((jumlah, d) => jumlah + d.nilai, 0) || 1;
 
-  // Center label = jenis terbesar
   const terbesar = dataSets.reduce(
     (a, b) => (a.nilai >= b.nilai ? a : b),
     dataSets[0]
   );
 
-  const pctEl   = document.getElementById('donutPct');
+  const pctEl = document.getElementById('donutPct');
   const labelEl = document.getElementById('donutLabel');
-  if (pctEl)   pctEl.textContent   = `${Math.round((terbesar.nilai / total) * 100)}%`;
+  if (pctEl) pctEl.textContent = `${Math.round((terbesar.nilai / total) * 100)}%`;
   if (labelEl) labelEl.textContent = terbesar.nama;
 
-  // Legend
   const legend = document.getElementById('donutLegend');
   if (legend) {
     legend.innerHTML = dataSets.map((d) => `
@@ -118,7 +106,6 @@ function gambarDonut(perJenis) {
       </div>`).join('');
   }
 
-  // Chart.js donut
   grafik.push(
     new Chart(document.getElementById('grafikKategori'), {
       type: 'doughnut',
@@ -145,12 +132,11 @@ function gambarDonut(perJenis) {
   );
 }
 
-/* ───────────────── Progress Bar Risiko ───────────────── */
 function gambarRisiko(sebaran, ringkasan) {
-  const tinggi  = (sebaran.rob.Tinggi  || 0) + (sebaran.abrasi.Tinggi  || 0);
-  const sedang  = (sebaran.rob.Sedang  || 0) + (sebaran.abrasi.Sedang  || 0);
-  const rendah  = (sebaran.rob.Rendah  || 0) + (sebaran.abrasi.Rendah  || 0);
-  const maks    = Math.max(tinggi, sedang, rendah, 1);
+  const tinggi = (sebaran.rob.Tinggi || 0) + (sebaran.abrasi.Tinggi || 0);
+  const sedang = (sebaran.rob.Sedang || 0) + (sebaran.abrasi.Sedang || 0);
+  const rendah = (sebaran.rob.Rendah || 0) + (sebaran.abrasi.Rendah || 0);
+  const maks = Math.max(tinggi, sedang, rendah, 1);
 
   const items = [
     { nama: 'Risiko Tinggi', nilai: tinggi, kelas: 'tinggi' },
@@ -182,7 +168,6 @@ function gambarRisiko(sebaran, ringkasan) {
     </div>`).join('');
 }
 
-/* ───────────────── Grafik Kecamatan ───────────────── */
 function grafikKecamatan(rows) {
   const ctx = document.getElementById('grafikKecamatan');
   grafik.push(new Chart(ctx, {
@@ -190,7 +175,7 @@ function grafikKecamatan(rows) {
     data: {
       labels: rows.map((k) => k.kecamatan),
       datasets: [
-        { label: 'Rob',    data: rows.map((k) => k.rob),    backgroundColor: WARNA.rob,    borderRadius: 4 },
+        { label: 'Rob', data: rows.map((k) => k.rob), backgroundColor: WARNA.rob, borderRadius: 4 },
         { label: 'Abrasi', data: rows.map((k) => k.abrasi), backgroundColor: WARNA.abrasi, borderRadius: 4 },
       ],
     },
@@ -206,11 +191,10 @@ function grafikKecamatan(rows) {
   }));
 }
 
-/* ───────────────── Grafik Tren Laporan ───────────────── */
 function grafikTrenLaporan(rows) {
   const labelBulan = (teks) => {
     const [t, b] = String(teks).split('-');
-    const nama = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    const nama = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     return `${nama[Number(b) - 1] || b} ${t}`;
   };
   grafik.push(new Chart(document.getElementById('grafikTrenLaporan'), {
@@ -255,7 +239,6 @@ function grafikTrenLaporan(rows) {
   }));
 }
 
-/* ───────────────── Tabel ───────────────── */
 function gambarTabelTerverifikasi(rows) {
   const tbody = document.getElementById('tabelTerverifikasi');
   if (!rows.length) {
@@ -288,7 +271,6 @@ function gambarTabelTerbaru(rows) {
     </tr>`).join('');
 }
 
-/* ───────────────── Muat Data ───────────────── */
 async function muat() {
   try {
     const {

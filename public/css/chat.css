@@ -1,9 +1,3 @@
-/* ============================================================
-   CoastAlert - Widget asisten informasi HARA
-   Tombol mengambang + panel percakapan dengan asisten virtual.
-   ============================================================ */
-
-/* ---------------- Tombol mengambang ---------------- */
 .chat-tombol {
   position: fixed;
   right: 20px;
@@ -33,7 +27,6 @@
   height: 27px;
 }
 
-/* Ikon silang saat panel terbuka */
 .chat-tombol .ikon-tutup {
   display: none;
 }
@@ -46,7 +39,6 @@
   display: block;
 }
 
-/* Badge kecil "HARA" */
 .chat-tombol::after {
   content: "HARA";
   position: absolute;
@@ -61,7 +53,6 @@
   border: 2px solid #fff;
 }
 
-/* ---------------- Panel percakapan ---------------- */
 .chat-panel {
   position: fixed;
   right: 20px;
@@ -93,7 +84,6 @@
   }
 }
 
-/* Kepala panel */
 .chat-kepala {
   display: flex;
   align-items: center;
@@ -112,7 +102,6 @@
   min-width: 0;
 }
 
-/* Tanda (pin) CoastAlert di kepala panel HARA */
 .chat-mark {
   width: 46px;
   height: 46px;
@@ -166,7 +155,6 @@
   background: rgba(255, 255, 255, 0.16);
 }
 
-/* ---------------- Area pesan ---------------- */
 .chat-pesan {
   flex: 1 1 auto;
   overflow-y: auto;
@@ -210,7 +198,6 @@
   color: var(--coral-dark, #B26463);
 }
 
-/* Indikator robot sedang menulis */
 .pesan.menulis {
   display: inline-flex;
   align-items: center;
@@ -247,7 +234,6 @@
   }
 }
 
-/* ---------------- Saran pertanyaan ---------------- */
 .chat-saran {
   display: flex;
   flex-wrap: wrap;
@@ -276,7 +262,6 @@
   display: none;
 }
 
-/* ---------------- Formulir kirim ---------------- */
 .chat-form {
   display: flex;
   align-items: flex-end;
@@ -335,7 +320,6 @@
   height: 18px;
 }
 
-/* Catatan kecil robot */
 .chat-catatan {
   text-align: center;
   font-size: 0.68rem;
@@ -344,7 +328,6 @@
   background: var(--white, #fff);
 }
 
-/* ---------------- Mobile ---------------- */
 @media (max-width: 480px) {
   .chat-panel {
     right: 10px;

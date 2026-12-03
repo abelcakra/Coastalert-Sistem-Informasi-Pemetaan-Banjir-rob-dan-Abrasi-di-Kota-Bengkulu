@@ -1,22 +1,12 @@
-/**
- * peta-common.js - Helper bersama peta publik dan admin.
- *
- * Hanya konstanta/fungsi yang implementasinya sama yang dipusatkan di sini.
- * Popup, daftar titik, filter UI, dan alur muat data tetap berada di halaman
- * masing-masing karena markup dan perilakunya berbeda.
- */
 import { esc, radiusTitik } from './common.js';
 
 export const PUSAT_PESISIR = [-3.837, 102.267];
-// Koridor pesisir Kota Bengkulu, diperluas agar seluruh titik dataset baru
-// (Beringin Raya di utara sampai Teluk Sepang di selatan) tetap terlihat.
 export const BATAS_PESISIR = L.latLngBounds([[-3.950, 102.238], [-3.725, 102.313]]);
 export const URL_OSM = 'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png';
 export const ATRIBUSI = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 
 const ZOOM_MIN_POPUP = 12;
 const PADDING_POPUP = 12;
-// Beri ruang untuk tombol Filter dan kontrol zoom di bagian atas peta.
 const PADDING_POPUP_ATAS = 60;
 const KATEGORI = new Set(['Rendah', 'Sedang', 'Tinggi']);
 
@@ -57,7 +47,6 @@ export function filterTitik(rows, f) {
   return rows.filter((s) => {
     if (f.jenis && s.jenis !== f.jenis) return false;
     if (f.kecamatan && s.kecamatan !== f.kecamatan) return false;
-    // Data tanpa klasifikasi tidak dipaksa masuk/masuk keluar oleh filter risiko.
     if (kategoriValid(s.kategori) && !f.kategori.includes(s.kategori)) return false;
     if (f.cari && ![s.nama, s.kecamatan, s.deskripsi].join(' ').toLowerCase().includes(f.cari)) return false;
     return true;
@@ -75,10 +64,6 @@ export function perbaruiVisibilitasLayer(peta, lapisan) {
   pasang(lapisan.laporan, document.getElementById('layerLaporan').checked);
 }
 
-/**
- * Helper yang terikat pada satu instance peta. Dibuat sebagai factory agar
- * semua pemanggilan lama tetap memakai nama fungsi yang sama.
- */
 export function buatBantuanPeta(peta) {
   function ukuranPenanda(s, laporan = false) {
     const z = peta.getZoom();

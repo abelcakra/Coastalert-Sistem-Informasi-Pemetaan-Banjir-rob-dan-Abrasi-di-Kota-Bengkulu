@@ -10,7 +10,6 @@
   <div class="admin-tata">
     <div class="admin-utama">
       <main class="admin-isi">
-        <!-- Ringkasan status -->
         <section class="kartu">
           <h2 class="seksi-judul" style="margin:0 0 .6rem">Ringkasan laporan</h2>
           <div class="kotak-info">
@@ -23,7 +22,6 @@
           </div>
         </section>
 
-        <!-- Tabel laporan -->
         <section class="kartu">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.9rem">
             <h2 class="seksi-judul" style="margin:0">Daftar laporan warga</h2>
@@ -67,7 +65,6 @@
     </div>
   </div>
 
-  <!-- Modal detail laporan -->
   <div class="modal-latar" id="modalDetail">
     <div class="modal-kotak">
       <div class="modal-header">

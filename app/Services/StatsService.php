@@ -12,8 +12,7 @@ class StatsService
     public function __construct(
         private readonly SpotService $spots,
         private readonly ReportService $reports,
-    ) {
-    }
+    ) {}
 
     /**
      * @return array<string, mixed>

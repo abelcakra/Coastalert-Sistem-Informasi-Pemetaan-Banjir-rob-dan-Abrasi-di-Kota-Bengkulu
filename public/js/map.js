@@ -1,6 +1,3 @@
-/**
- * map.js - Halaman peta interaktif publik.
- */
 import { api, esc, format, toast } from './common.js';
 import { buatLayerGea } from './layer-gea.js';
 import {
@@ -27,13 +24,12 @@ const LABEL_JENIS_NORMAL = {
   abrasi: 'Abrasi',
 };
 
-/* ---------------- Inisialisasi peta ---------------- */
 const peta = L.map('peta', {
   zoomControl: false,
   maxBounds: BATAS_PESISIR.pad(1.5),
   maxBoundsViscosity: 0.65,
 }).setView(PUSAT_PESISIR, 12);
-// Kontrol zoom ditaruh di kanan atas agar tidak menumpuk dengan tombol Filter (kiri atas)
+// Kontrol zoom diletakkan di kanan atas agar tidak bertumpuk dengan tombol Filter.
 L.control.zoom({ position: 'topright' }).addTo(peta);
 
 L.tileLayer(URL_OSM, { maxZoom: 19, attribution: ATRIBUSI })
@@ -42,11 +38,6 @@ L.tileLayer(URL_OSM, { maxZoom: 19, attribution: ATRIBUSI })
 
 const { ukuranPenanda, buatIkon, jagaPopupDalamPeta, pastikanZoomPopup } = buatBantuanPeta(peta);
 
-/*
- * Semua pin langsung ditampilkan sebagai penanda individual, tanpa klaster
- * bernomor. Jadi sebaran data sudah terlihat sejak tampilan awal dan tidak
- * perlu zoom in dulu untuk memecah kelompok titik.
- */
 const lapisan = {
   rob: L.layerGroup(),
   abrasi: L.layerGroup(),
@@ -56,12 +47,11 @@ lapisan.rob.addTo(peta);
 lapisan.abrasi.addTo(peta);
 lapisan.laporan.addTo(peta);
 
-let semuaTitik   = [];
+let semuaTitik = [];
 let semuaLaporan = [];
-let indeksPenanda = new Map(); // id titik -> marker asli, untuk fokus dari sidebar
-let indeksLaporan = new Map(); // id laporan -> marker laporan warga
+let indeksPenanda = new Map();
+let indeksLaporan = new Map();
 
-/* ---------------- Helper tampilan ---------------- */
 function labelJenis(jenis, jenisAncaman = '') {
   const teks = String(jenisAncaman || '').trim();
   if (!teks) return LABEL_JENIS[normalJenis(jenis)];
@@ -99,15 +89,12 @@ function catatanRisiko(kategori) {
 }
 
 function statusLaporan(r) {
-  // Endpoint publik hanya mengirim laporan terverifikasi; fallback ini menjaga
-  // status tetap tampil terpisah jika kelak endpoint menyertakan status lain.
   const status = r.status || 'diverifikasi';
   if (status === 'pending') return { label: 'Menunggu verifikasi', kelas: 'pending' };
   if (status === 'ditolak') return { label: 'Ditolak', kelas: 'ditolak' };
   return { label: 'Terverifikasi', kelas: 'diverifikasi' };
 }
 
-/* ---------------- Popup ---------------- */
 function popupTitik(s) {
   const detail =
     s.jenis === 'rob'
@@ -172,7 +159,6 @@ function popupLaporan(r) {
   `;
 }
 
-/* ---------------- Gambar penanda ---------------- */
 function gambarTitik(rows) {
   lapisan.rob.clearLayers();
   lapisan.abrasi.clearLayers();
@@ -201,8 +187,6 @@ function gambarTitik(rows) {
   }
 }
 
-/* Saat zoom berubah, ikon menyesuaikan: titik mini di zoom jauh, pin penuh
- * saat diperbesar. Posisi/koordinat data tidak ikut diubah. */
 function perbaruiUkuranPenanda() {
   for (const s of semuaTitik) {
     const penanda = indeksPenanda.get(s.id);
@@ -223,8 +207,6 @@ peta.on('zoomend', perbaruiUkuranPenanda);
 
 peta.on('popupopen', (e) => {
   document.body.classList.add('popup-terbuka');
-  // Ukur segera, lalu sekali lagi setelah layout selesai. Pemanggilan kedua
-  // penting untuk popup dengan judul/URL yang baru saja membungkus baris.
   jagaPopupDalamPeta(e);
   requestAnimationFrame(() => jagaPopupDalamPeta(e));
 });
@@ -272,9 +254,8 @@ function gambarLaporan(rows) {
   }
 }
 
-/* ---------------- Daftar titik di sidebar ---------------- */
 function gambarDaftar(rows) {
-  const wadah  = document.getElementById('daftarTitik');
+  const wadah = document.getElementById('daftarTitik');
   const jumlah = document.getElementById('jumlahTitik');
   jumlah.textContent = `(${rows.length})`;
 
@@ -293,9 +274,9 @@ function gambarDaftar(rows) {
     const judul = `${s.nama} | ${labelJenis(jenis, s.jenisAncaman)}`;
 
     const btn = document.createElement('button');
-    btn.type      = 'button';
+    btn.type = 'button';
     btn.className = 'sidebar-item';
-    btn.title     = judul;
+    btn.title = judul;
     btn.setAttribute('aria-label', `Tampilkan ${judul} di peta`);
     btn.innerHTML = `
       <span class="daftar-ikon daftar-ikon-${jenis}" aria-hidden="true">${ikonJenis(jenis)}</span>
@@ -315,7 +296,6 @@ function gambarDaftar(rows) {
   }
 }
 
-/* ---------------- Filter ---------------- */
 function terapkanFilter() {
   const hasil = filterTitik(semuaTitik, bacaFilter());
 
@@ -323,17 +303,15 @@ function terapkanFilter() {
   gambarDaftar(hasil);
 }
 
-/* ---------------- Sidebar buka / tutup ---------------- */
-const sidebar  = document.getElementById('petaSidebar');
-const overlay  = document.getElementById('sidebarOverlay');
-const btnBuka  = document.getElementById('btnBukaSidebar');
+const sidebar = document.getElementById('petaSidebar');
+const overlay = document.getElementById('sidebarOverlay');
+const btnBuka = document.getElementById('btnBukaSidebar');
 
 function bukaSidebar() {
   sidebar.classList.add('terbuka');
   overlay.classList.add('aktif');
   btnBuka.classList.add('tersembunyi');
   document.body.classList.add('sidebar-terbuka');
-  // Paksa peta recalculate ukuran setelah sidebar muncul
   setTimeout(() => peta.invalidateSize(), 300);
 }
 
@@ -349,12 +327,9 @@ btnBuka.addEventListener('click', bukaSidebar);
 document.getElementById('btnTutupSidebar').addEventListener('click', tutupSidebar);
 overlay.addEventListener('click', tutupSidebar);
 
-/* ---------------- Legenda toggle ---------------- */
-const legendaIsi    = document.getElementById('legendaIsi');
-const btnLegenda    = document.getElementById('btnLegenda');
-// Di layar kecil legenda dimulai tertutup agar peta tidak tertutup;
-// tombol Legenda tetap tersedia untuk membukanya.
-let legendaVisible  = !window.matchMedia('(max-width: 600px)').matches;
+const legendaIsi = document.getElementById('legendaIsi');
+const btnLegenda = document.getElementById('btnLegenda');
+let legendaVisible = !window.matchMedia('(max-width: 600px)').matches;
 
 function perbaruiLegenda() {
   legendaIsi.classList.toggle('tersembunyi', !legendaVisible);
@@ -368,7 +343,6 @@ btnLegenda.addEventListener('click', () => {
 
 perbaruiLegenda();
 
-/* ---------------- Muat data ---------------- */
 async function muat() {
   try {
     const [spots, laporan] = await Promise.all([
@@ -376,16 +350,15 @@ async function muat() {
       api('/api/reports/publik').catch(() => ({ data: [] })),
     ]);
 
-    semuaTitik   = spots.data   || [];
+    semuaTitik = spots.data || [];
     semuaLaporan = laporan.data || [];
 
-    // Isi opsi kecamatan
     const kecamatan = [...new Set(semuaTitik.map((s) => s.kecamatan).filter(Boolean))].sort();
-    const select    = document.getElementById('filterKecamatan');
+    const select = document.getElementById('filterKecamatan');
     select.querySelectorAll('option:not(:first-child)').forEach((opt) => opt.remove());
     for (const k of kecamatan) {
-      const opt      = document.createElement('option');
-      opt.value      = k;
+      const opt = document.createElement('option');
+      opt.value = k;
       opt.textContent = k;
       select.appendChild(opt);
     }
@@ -393,7 +366,6 @@ async function muat() {
     terapkanFilter();
     gambarLaporan(semuaLaporan);
 
-    // Fokus ke seluruh sebaran data, bukan hanya sebagian koridor pesisir.
     if (semuaTitik.length) {
       const batasData = L.latLngBounds(semuaTitik.map((s) => [s.lat, s.lng]));
       peta.fitBounds(batasData.pad(0.08), { padding: [24, 24], maxZoom: 13 });
@@ -405,7 +377,6 @@ async function muat() {
   }
 }
 
-/* ---------------- Event listener filter ---------------- */
 document.getElementById('filterJenis').addEventListener('change', terapkanFilter);
 document.getElementById('filterKecamatan').addEventListener('change', terapkanFilter);
 document.querySelectorAll('.filter-kategori').forEach((c) => c.addEventListener('change', terapkanFilter));
@@ -428,7 +399,6 @@ for (const id of ['layerRob', 'layerAbrasi', 'layerLaporan']) {
   document.getElementById(id).addEventListener('change', () => perbaruiVisibilitasLayer(peta, lapisan));
 }
 
-/* ---------------- Layer Zona Bahaya (raster GEA lokal) ---------------- */
 const layerGea = buatLayerGea(peta, {
   onGagal: () => {
     const cek = document.getElementById('layerGea');

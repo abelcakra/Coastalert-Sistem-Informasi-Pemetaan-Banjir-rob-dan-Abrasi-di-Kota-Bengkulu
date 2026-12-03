@@ -1,8 +1,3 @@
-/**
- * admin-verifikasi.js - Halaman verifikasi laporan warga.
- * Menampilkan laporan menunggu verifikasi dalam bentuk kartu lengkap dengan
- * foto kejadian, lokasi, tanggal, pelapor, dan deskripsi.
- */
 import {
   api,
   badgeJenis,
@@ -18,10 +13,9 @@ import {
 import { muatLaporanAdmin } from './admin-laporan-common.js?v=2';
 
 let semuaLaporan = [];
-let tabAktif = 'pending'; // 'pending' | 'riwayat'
+let tabAktif = 'pending';
 let idFokus = new URLSearchParams(location.search).get('fokus');
 
-/* ---------------- Kartu laporan ---------------- */
 function kartuLaporan(r) {
   const foto = r.foto
     ? `<img src="${esc(r.foto)}" alt="Foto kejadian laporan ${esc(r.namaPelapor)}" />`
@@ -97,7 +91,6 @@ function gambar() {
   }
 }
 
-/* ---------------- Aksi verifikasi ---------------- */
 async function proses(id, aksi) {
   const r = semuaLaporan.find((x) => x.id === id);
   if (!r) return;
@@ -135,7 +128,6 @@ async function proses(id, aksi) {
   }
 }
 
-/* ---------------- Kejadian ---------------- */
 document.getElementById('wadahLaporan').addEventListener('click', (e) => {
   const aksi = e.target.closest('[data-aksi]');
   if (aksi) return proses(aksi.dataset.id, aksi.dataset.aksi);
@@ -183,7 +175,6 @@ document.getElementById('tabMenunggu').addEventListener('click', () => aktifkanT
 document.getElementById('tabRiwayat').addEventListener('click', () => aktifkanTab('riwayat'));
 document.getElementById('muatUlang').addEventListener('click', muat);
 
-/* ---------------- Muat data ---------------- */
 async function muat() {
   const data = await muatLaporanAdmin();
   if (!data) return;

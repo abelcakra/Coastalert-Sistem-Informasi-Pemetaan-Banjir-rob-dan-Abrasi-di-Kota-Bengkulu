@@ -163,6 +163,7 @@ class ImportService
             $hasil = $this->dariFeature($feature);
             if (isset($hasil['error'])) {
                 $errors[] = $hasil['error'];
+
                 continue;
             }
             $valid[] = $hasil;

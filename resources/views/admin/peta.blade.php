@@ -9,10 +9,7 @@
 @endsection
 
 @section('content')
-  <!-- ===== KONTEN UTAMA ===== -->
   <div class="db-wrapper">
-
-    <!-- Page Header -->
     <div class="db-page-header">
       <div>
         <h1 class="db-page-title">Peta Interaktif</h1>
@@ -20,11 +17,8 @@
       </div>
     </div>
 
-    <!-- Kotak Khusus Peta & Filter -->
     <div class="db-card db-card-peta-kotak">
       <div class="admin-peta-layout">
-
-        <!-- Panel Filter Samping -->
         <aside class="panel-peta-admin">
           <div class="kartu" style="box-shadow:none;padding:0">
             <h2>Filter Peta</h2>
@@ -93,14 +87,11 @@
           </div>
         </aside>
 
-        <!-- Wadah Peta (Kotak Khusus) -->
         <div class="peta-admin-wadah">
           <div id="petaAdmin" class="peta-admin"></div>
         </div>
-
       </div>
     </div>
-
   </div>
 @endsection
 

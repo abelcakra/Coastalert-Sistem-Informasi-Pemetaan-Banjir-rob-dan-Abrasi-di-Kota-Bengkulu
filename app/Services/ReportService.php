@@ -16,8 +16,7 @@ class ReportService
         private readonly WilayahService $wilayah,
         private readonly ReportCodeService $kode,
         private readonly PhotoService $foto,
-    ) {
-    }
+    ) {}
 
     /**
      * @param  array<string, mixed>  $body

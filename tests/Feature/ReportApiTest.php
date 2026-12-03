@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Report;
 use App\Models\Spot;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;

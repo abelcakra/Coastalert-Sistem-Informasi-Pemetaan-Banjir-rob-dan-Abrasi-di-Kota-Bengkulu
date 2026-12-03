@@ -9,9 +9,7 @@ use Illuminate\Http\Request;
 
 class AdminAuthController extends Controller
 {
-    public function __construct(private readonly AdminAuthService $auth)
-    {
-    }
+    public function __construct(private readonly AdminAuthService $auth) {}
 
     public function login(Request $request): JsonResponse
     {

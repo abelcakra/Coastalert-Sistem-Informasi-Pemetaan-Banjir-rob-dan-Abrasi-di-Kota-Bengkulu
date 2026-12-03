@@ -1,9 +1,3 @@
-/**
- * gea-stats.js - Kartu statistik Zona Bahaya dari hasil olahan raster.
- * Dipakai dashboard publik dan admin; data berasal dari properti `gea`
- * pada GET /api/stats.
- */
-
 const KELAS = [
   { kunci: 'Rendah', label: 'Zona Bahaya Rendah', kelas: 'gea-rendah' },
   { kunci: 'Sedang', label: 'Zona Bahaya Sedang', kelas: 'gea-sedang' },
@@ -28,7 +22,6 @@ function kartu({ nilai, label, kelas }) {
     </div>`;
 }
 
-/** HTML kartu Zona Bahaya; menampilkan pesan, bukan angka palsu, bila data tidak ada. */
 export function htmlStatistikGea(gea) {
   if (!gea || !gea.kelas || !gea.total) {
     return '<p class="gea-kosong">Statistik Zona Bahaya belum tersedia. Jalankan pengolahan raster terlebih dahulu.</p>';

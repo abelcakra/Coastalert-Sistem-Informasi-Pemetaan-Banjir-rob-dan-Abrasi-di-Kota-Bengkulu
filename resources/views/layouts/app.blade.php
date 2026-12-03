@@ -13,8 +13,6 @@
   @stack('styles')
 </head>
 <body class="@yield('body-class')">
-
-  <!-- Ikon SVG bersama untuk marker, filter, dan legenda -->
   <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <symbol id="ikon-rob" viewBox="0 0 24 24">
       <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -39,7 +37,6 @@
   </svg>
 
   @section('navbar')
-  <!-- ===== NAVBAR ===== -->
   <header class="navbar">
     <a class="brand" href="{{ route('home') }}">
       <img src="{{ asset('img/logo-coastalert.png') }}" alt="CoastAlert" class="logo-img" />
@@ -55,10 +52,8 @@
 
   @yield('content')
 
-  <!-- Widget asisten informasi HARA -->
   <script type="module" src="{{ asset('js/chat.js?v=7') }}"></script>
   @yield('scripts')
   @stack('scripts')
 </body>
 </html>
-

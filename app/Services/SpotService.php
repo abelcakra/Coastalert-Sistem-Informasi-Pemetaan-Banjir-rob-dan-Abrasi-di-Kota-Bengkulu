@@ -9,9 +9,7 @@ use Illuminate\Support\Str;
 
 class SpotService
 {
-    public function __construct(private readonly WilayahService $wilayah)
-    {
-    }
+    public function __construct(private readonly WilayahService $wilayah) {}
 
     /**
      * @return Collection<int, Spot>
@@ -89,8 +87,6 @@ class SpotService
     }
 
     /**
-     * Normalise a spot payload using the original API's rules.
-     *
      * @param  array<string, mixed>  $body
      * @return array{errors: array<int, string>, data: array<string, mixed>}
      */

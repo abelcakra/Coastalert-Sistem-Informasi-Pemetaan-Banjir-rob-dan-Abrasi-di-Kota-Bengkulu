@@ -1,6 +1,3 @@
-/**
- * laporan.js - Formulir laporan warga + peta pemilih lokasi.
- */
 import { api, esc, isiSelect, toast } from './common.js';
 import { simpanKode } from './kode-laporan.js';
 import { buatPemilihLokasi } from './peta-pilih.js?v=1';
@@ -23,7 +20,6 @@ function tampilkanKoordinat() {
     : 'Belum ada titik dipilih.';
 }
 
-/* ---------------- Isi pilihan kecamatan ---------------- */
 async function muatKecamatan() {
   try {
     const meta = await api('/api/stats/meta');
@@ -31,11 +27,10 @@ async function muatKecamatan() {
       kosong: 'Pilih kecamatan',
     });
   } catch {
-    /* biarkan kosong bila gagal */
+    // Biarkan pilihan kosong jika gagal memuat daftar kecamatan.
   }
 }
 
-/* ---------------- Kirim formulir ---------------- */
 document.getElementById('formLaporan').addEventListener('submit', async (e) => {
   e.preventDefault();
 

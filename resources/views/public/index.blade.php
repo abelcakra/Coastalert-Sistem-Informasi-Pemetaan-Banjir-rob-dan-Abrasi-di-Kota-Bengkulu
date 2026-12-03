@@ -9,7 +9,6 @@
 @endsection
 
 @section('navbar')
-  <!-- ===== NAVBAR ===== -->
   <header class="landing-nav">
     <a class="landing-brand" href="{{ route('home') }}">
       <img src="{{ asset('img/logo-coastalert.png') }}" alt="CoastAlert" class="landing-logo-img" />
@@ -19,18 +18,13 @@
 @endsection
 
 @section('content')
-  <!-- ===== HERO dengan foto background ===== -->
   <main class="landing-main">
-
-    <!-- Background foto Pantai Panjang -->
     <div class="landing-bg" role="img" aria-label="Pantai Panjang, Kota Bengkulu">
       <img src="{{ asset('img/pantai-panjang.jpg') }}" alt="Pantai Panjang, Kota Bengkulu" class="landing-bg-img" />
     </div>
 
-    <!-- Overlay gelap agar teks terbaca -->
     <div class="landing-overlay"></div>
 
-    <!-- Konten hero -->
     <div class="landing-hero">
       <div class="landing-badge">Kota Bengkulu</div>
 
@@ -44,7 +38,6 @@
         Pulau Baai hingga Pantai Zakat.
       </p>
 
-      <!-- 4 Kartu navigasi -->
       <div class="landing-kartu-grid">
 
         <a class="landing-kartu landing-kartu-peta" href="{{ route('peta') }}">

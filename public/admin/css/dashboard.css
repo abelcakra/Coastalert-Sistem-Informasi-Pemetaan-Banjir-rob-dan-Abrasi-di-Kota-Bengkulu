@@ -1,13 +1,3 @@
-/* ============================================================
-   dashboard.css — Gaya khusus halaman Dashboard Admin
-   CoastAlert  (melengkapi admin.css & style.css)
-   ============================================================ */
-
-/* ===================== LAYOUT GLOBAL ADMIN =====================
-   Override admin-tata agar bekerja dengan navbar baru db-navbar
-   di SEMUA halaman admin (tidak hanya dashboard).              */
-
-/* Pastikan font dan body sama persis dengan dashboard user */
 body,
 body.db-body,
 .admin-tata,
@@ -25,7 +15,6 @@ body.db-body,
   min-height: 100vh;
 }
 
-/* Navbar baru: berlaku pada #navbarAdmin di semua halaman admin */
 #navbarAdmin,
 .db-navbar {
   background: var(--ocean-navy, #123F5A);
@@ -41,7 +30,6 @@ body.db-body,
   gap: 0;
 }
 
-/* Pastikan admin-utama mengisi sisa tinggi layar */
 .admin-utama {
   flex: 1 1 auto;
   display: flex;
@@ -51,7 +39,6 @@ body.db-body,
   background: var(--bg-light, #E1EEF3);
 }
 
-/* admin-isi: padding & gap standar untuk semua halaman */
 .admin-isi {
   flex: 1 1 auto;
   padding: 1.4rem;
@@ -62,7 +49,6 @@ body.db-body,
   min-height: 0;
 }
 
-/* Brand (logo gambar putih) */
 .db-brand {
   display: flex;
   align-items: center;
@@ -77,7 +63,6 @@ body.db-body,
   display: block;
 }
 
-/* Nav links: efek hover & aktif sama dengan navbar publik */
 .db-nav {
   display: flex;
   align-items: center;
@@ -115,7 +100,6 @@ body.db-body,
   font-weight: 600;
 }
 
-/* Badge merah pada link verifikasi */
 .db-badge-nav {
   display: inline-flex;
   align-items: center;
@@ -130,7 +114,6 @@ body.db-body,
   padding: 0 0.35rem;
 }
 
-/* Aksi kanan navbar */
 .db-nav-right {
   margin-left: auto;
   display: flex;
@@ -190,7 +173,6 @@ body.db-body,
   flex-shrink: 0;
 }
 
-/* ===================== WRAPPER / KONTEN ===================== */
 .db-wrapper {
   max-width: 1280px;
   margin: 0 auto;
@@ -200,7 +182,6 @@ body.db-body,
   gap: 1.5rem;
 }
 
-/* Page header */
 .db-page-header {
   display: flex;
   align-items: flex-start;
@@ -226,7 +207,6 @@ body.db-body,
   margin: 0;
 }
 
-/* ===================== KARTU STAT ===================== */
 .db-stat-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -265,7 +245,6 @@ body.db-body,
   color: var(--slate-gray, #627983);
 }
 
-/* Ikon tetap netral agar aksen kartu konsisten dengan halaman user. */
 .db-stat-icon.hijau,
 .db-stat-icon.oranye,
 .db-stat-icon.merah,
@@ -301,7 +280,6 @@ body.db-body,
   margin: 0.25rem 0 0;
 }
 
-/* ===================== BARIS GRAFIK ===================== */
 .db-chart-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -310,7 +288,6 @@ body.db-body,
 
 @media (max-width: 860px) { .db-chart-row { grid-template-columns: 1fr; } }
 
-/* ===================== KARTU GENERIK ===================== */
 .db-card {
   background: var(--white, #fff);
   border-radius: 14px;
@@ -341,9 +318,6 @@ body.db-body,
   color: var(--slate-gray, #627983);
   margin: 0;
 }
-
-/* ===================== DONUT CHART ===================== */
-.db-card-donut {}
 
 .db-donut-body {
   display: flex;
@@ -427,15 +401,12 @@ body.db-body,
   text-align: right;
 }
 
-/* ===================== RISIKO (PROGRESS BAR) ===================== */
 .db-risiko-list {
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
   padding-top: 0.3rem;
 }
-
-.db-risiko-item {}
 
 .db-risiko-header {
   display: flex;
@@ -505,7 +476,6 @@ body.db-body,
   margin-top: 0.35rem;
 }
 
-/* ===================== KOTAK KHUSUS PETA ADMIN ===================== */
 .db-card-peta-kotak {
   padding: 0 !important;
   overflow: hidden;
@@ -544,7 +514,6 @@ body.db-body,
   min-height: 0;
 }
 
-/* ===================== RESPONSIF TAMBAHAN ===================== */
 @media (max-width: 900px) {
   .admin-peta-layout {
     grid-template-columns: 1fr;

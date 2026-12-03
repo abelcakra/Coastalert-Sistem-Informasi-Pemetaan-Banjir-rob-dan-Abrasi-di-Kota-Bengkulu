@@ -5,10 +5,7 @@ namespace App\Support;
 use Illuminate\Support\Str;
 
 /**
- * Shared legacy contract constants and value normalisers.
- *
- * Keeping these values in one place prevents the API, importers and views
- * from drifting away from the original CoastAlert rules.
+ * Konstanta domain dan helper normalisasi data CoastAlert.
  */
 final class Legacy
 {
@@ -28,7 +25,7 @@ final class Legacy
     public const POLA_TANGGAL = '/^\d{4}-\d{2}-\d{2}(?: s\.d\. \d{4}-\d{2}-\d{2})?$/';
 
     /**
-     * Empty values become null; an explicit zero remains zero.
+     * Konversi nilai numerik; nilai kosong menjadi null, angka 0 tetap 0.
      */
     public static function angka(mixed $nilai): int|float|null
     {
@@ -55,9 +52,6 @@ final class Legacy
             : $angka;
     }
 
-    /**
-     * JS-compatible truthiness used by the old API for checkboxes.
-     */
     public static function boolean(mixed $nilai, bool $bawaan = false): bool
     {
         if ($nilai === null || $nilai === '') {
@@ -73,10 +67,7 @@ final class Legacy
     }
 
     /**
-     * Return the canonical threat label for a point type.
-     *
-     * Older report-generated points used the shorter "Abrasi" label. It is
-     * normalised here so charts and filters do not split one category in two.
+     * Samakan label ancaman agar varian lama seperti "Abrasi" tidak terpisah di grafik dan filter.
      */
     public static function jenisAncaman(string $jenis, mixed $nilai = null): string
     {
@@ -98,9 +89,6 @@ final class Legacy
         return $teks;
     }
 
-    /**
-     * Generate the same short prefix style as the legacy application.
-     */
     public static function newId(string $prefix = 'id'): string
     {
         return $prefix.'_'.base_convert((string) (int) floor(microtime(true) * 1000), 10, 36)
@@ -108,8 +96,7 @@ final class Legacy
     }
 
     /**
-     * A report-generated point uses a deterministic id so repeated
-     * verification requests always point to the same row.
+     * ID titik hasil verifikasi laporan dibuat deterministik agar tidak duplikat.
      */
     public static function idTitikLaporan(string $idLaporan): string
     {

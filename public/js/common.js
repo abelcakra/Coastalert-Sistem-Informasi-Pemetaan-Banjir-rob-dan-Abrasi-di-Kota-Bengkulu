@@ -1,11 +1,7 @@
-/**
- * common.js - Fungsi bantu yang dipakai semua halaman.
- */
 import './transisi.js';
 
 const TOKEN_KEY = 'coastalert_token';
 
-/* ---------------- Token admin ---------------- */
 export const auth = {
   get: () => localStorage.getItem(TOKEN_KEY),
   set: (token) => localStorage.setItem(TOKEN_KEY, token),
@@ -13,7 +9,6 @@ export const auth = {
   ada: () => Boolean(localStorage.getItem(TOKEN_KEY)),
 };
 
-/* ---------------- Panggilan API ---------------- */
 export async function api(path, { method = 'GET', body, formData, auth: pakaiToken = false } = {}) {
   const headers = {};
   if (pakaiToken && auth.get()) headers.Authorization = `Bearer ${auth.get()}`;
@@ -41,7 +36,6 @@ export async function api(path, { method = 'GET', body, formData, auth: pakaiTok
   return json;
 }
 
-/* ---------------- Format ---------------- */
 export const format = {
   angka: (n, desimal = 0) =>
     n === null || n === undefined || n === '' || !Number.isFinite(Number(n))
@@ -57,7 +51,6 @@ export const format = {
   teks: (s) => (s === null || s === undefined || s === '' ? '—' : String(s)),
 };
 
-/** Amankan teks agar aman dimasukkan ke HTML. */
 export function esc(teks) {
   return String(teks ?? '')
     .replace(/&/g, '&amp;')
@@ -67,7 +60,6 @@ export function esc(teks) {
     .replace(/'/g, '&#39;');
 }
 
-/* ---------------- Warna kategori ---------------- */
 export const WARNA_ROB = { Rendah: '#8CC7BF', Sedang: '#449B94', Tinggi: '#256486' };
 export const WARNA_ABRASI = { Rendah: '#EFC0BF', Sedang: '#D38180', Tinggi: '#A85E5D' };
 
@@ -76,14 +68,12 @@ export function warnaTitik(jenis, kategori) {
   return palet[kategori] || palet.Sedang;
 }
 
-/** Ukuran radius penanda berdasarkan luas terdampak (ha). */
 export function radiusTitik(luas) {
   const nilai = Number(luas);
   if (!Number.isFinite(nilai) || nilai <= 0) return 9;
   return Math.min(22, 8 + Math.sqrt(nilai) * 2.6);
 }
 
-/* ---------------- Notifikasi ---------------- */
 let timerToast = null;
 export function toast(pesan, jenis = '') {
   let el = document.getElementById('toast');
@@ -100,7 +90,6 @@ export function toast(pesan, jenis = '') {
   }, 3400);
 }
 
-/* ---------------- Navigasi ---------------- */
 export function tandaiNav() {
   const currentPath = location.pathname.replace(/\/+$/, '') || '/';
   const currentSegment = currentPath.split('/').filter(Boolean).pop() || '';
@@ -119,12 +108,11 @@ export function tandaiNav() {
         a.classList.add('aktif');
       }
     } catch {
-      /* abaikan url tidak valid */
+      // Abaikan URL yang tidak valid.
     }
   });
 }
 
-/** Isi dropdown dari daftar nilai. */
 export function isiSelect(select, daftar, { kosong = null, terpilih = '' } = {}) {
   if (!select) return;
   select.innerHTML = '';

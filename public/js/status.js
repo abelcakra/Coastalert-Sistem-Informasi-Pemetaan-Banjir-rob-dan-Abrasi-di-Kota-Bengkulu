@@ -1,8 +1,3 @@
-/**
- * status.js - Halaman Status Laporan.
- * Menampilkan laporan yang pernah dikirim melalui browser ini (localStorage)
- * dan memungkinkan pencarian berdasarkan kode laporan.
- */
 import { api, esc, format, toast } from './common.js';
 import { ambilKode, hapusKode, normalisasiKode, simpanKode } from './kode-laporan.js';
 
@@ -18,10 +13,8 @@ const form = document.getElementById('formCari');
 const input = document.getElementById('kodeLaporan');
 const tombol = document.getElementById('tombolCari');
 
-/** @type {Array<object>} laporan yang sudah dimuat */
 let daftar = [];
 
-/* ---------------- Tampilan ---------------- */
 function barisLaporan(r, sorot = false) {
   const jenis = r.jenis === 'abrasi' ? 'abrasi' : 'rob';
   const status = LABEL_STATUS[r.status] ? r.status : 'pending';
@@ -54,7 +47,6 @@ function urutkan() {
   daftar.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
 }
 
-/* ---------------- Muat riwayat ---------------- */
 async function muat() {
   const kodeTersimpan = ambilKode();
   if (!kodeTersimpan.length) {
@@ -72,7 +64,6 @@ async function muat() {
     if (hasilSatu.status === 'fulfilled' && hasilSatu.value?.data) {
       data.push(hasilSatu.value.data);
     } else if (/tidak ditemukan/i.test(hasilSatu.reason?.message || '')) {
-      // Laporan sudah dihapus admin: bersihkan dari riwayat browser.
       hapusKode(kodeTersimpan[i]);
     } else {
       gagal += 1;
@@ -85,7 +76,6 @@ async function muat() {
   if (gagal) toast('Sebagian data laporan gagal dimuat. Muat ulang halaman bila perlu.', 'gagal');
 }
 
-/* ---------------- Cari kode ---------------- */
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
 

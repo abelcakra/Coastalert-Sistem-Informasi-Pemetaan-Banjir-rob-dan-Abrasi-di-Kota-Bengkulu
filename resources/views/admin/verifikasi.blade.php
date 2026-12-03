@@ -10,7 +10,6 @@
   <div class="admin-tata">
     <div class="admin-utama">
       <main class="admin-isi">
-        <!-- Pilihan tab -->
         <section class="tab-admin">
           <button class="tombol" id="tabMenunggu">Menunggu verifikasi <span id="jumlahMenunggu"></span></button>
           <button class="tombol sekunder" id="tabRiwayat">Riwayat diproses</button>

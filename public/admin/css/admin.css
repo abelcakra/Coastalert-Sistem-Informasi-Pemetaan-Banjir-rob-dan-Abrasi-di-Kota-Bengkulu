@@ -1,10 +1,4 @@
-/* ============================================================
-   CoastAlert - Gaya khusus dashboard admin
-   (melengkapi css/style.css)
-   ============================================================ */
-
 :root {
-  /* Palet bersama admin, mengikuti identitas peta & dashboard publik. */
   --ancaman-rob: #1685C5;
   --ancaman-abrasi: #D8C08A;
   --kategori-abrasi-text: #3F320F;
@@ -18,7 +12,6 @@ body {
   font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-/* ---------------- Kategori bencana (bukan status laporan) ---------------- */
 .badge.rob {
   background: var(--ancaman-rob);
   color: #fff;
@@ -29,7 +22,6 @@ body {
   color: var(--kategori-abrasi-text);
 }
 
-/* ---------------- Tingkat kerawanan ---------------- */
 .badge.rendah {
   background: var(--risiko-rendah);
   color: #fff;
@@ -45,7 +37,6 @@ body {
   color: #fff;
 }
 
-/* ---------------- Status verifikasi & koordinat ---------------- */
 .badge.belum-verifikasi {
   background: #EEF1F3;
   color: #627983;
@@ -84,7 +75,6 @@ body {
   color: #4E6873;
 }
 
-/* Titik indikator kecil untuk filter, legenda, dan label. */
 .dot {
   display: inline-block;
   width: 9px;
@@ -103,14 +93,12 @@ body {
   background: linear-gradient(90deg, #12821b 0%, #f5f728 50%, #c83e4d 100%);
 }
 
-/* ---------------- Tata letak ---------------- */
 .admin-tata {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
 }
 
-/* Navbar atas admin (pengganti sidebar kiri) */
 .navbar-admin {
   background: var(--navbar-bg, #123F5A);
   color: var(--putih);
@@ -308,7 +296,6 @@ body {
   gap: 0.45rem;
 }
 
-/* ---------------- Modal detail ---------------- */
 .modal-latar {
   position: fixed;
   inset: 0;
@@ -382,7 +369,6 @@ body {
   word-break: break-word;
 }
 
-/* ---------------- Kartu verifikasi ---------------- */
 .grid-verifikasi {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
@@ -474,9 +460,6 @@ body {
   background: var(--abu-100);
 }
 
-/* ---------------- Wadah grafik (tinggi tetap) ----------------
-   Chart.js dengan maintainAspectRatio:false membutuhkan wadah
-   yang tingginya pasti, agar kanvas tidak membesar tak terkendali. */
 .grafik-kotak {
   position: relative;
   width: 100%;
@@ -494,8 +477,6 @@ body {
   height: 100% !important;
 }
 
-/* ---------------- Ringkasan kecil ----------------
-   Angka berada tepat di atas label dan seluruh isi kolom ditengahkan. */
 .kotak-info {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -540,7 +521,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* ---------------- Login ---------------- */
 .login-bungkus {
   min-height: 100vh;
   display: grid;
@@ -565,7 +545,6 @@ body {
   margin: 0 auto 0.9rem;
 }
 
-/* ---------------- Halaman peta admin ---------------- */
 .peta-admin-isi {
   padding: 0;
   gap: 0;
@@ -590,7 +569,7 @@ body {
   background: var(--biru-100);
 }
 
-/* Ikon SVG bersama; jangan display:none agar <use> tetap bekerja. */
+/* Disembunyikan tanpa display:none agar referensi <use> SVG tetap aktif. */
 .svg-sprite {
   position: absolute;
   width: 0;
@@ -598,14 +577,12 @@ body {
   overflow: hidden;
 }
 
-/* ===== Marker peta: bentuk, ikon, dan cincin sama dengan peta publik ===== */
 .penanda-wadah,
 .leaflet-div-icon.penanda-wadah {
   background: transparent;
   border: none;
 }
 
-/* Grup pin bertumpuk: angka menunjukkan jumlah catatan pada posisi tersebut. */
 .penanda-grup-wadah,
 .leaflet-div-icon.penanda-grup-wadah {
   background: transparent;
@@ -688,7 +665,6 @@ body {
     0 2px 8px rgba(18, 63, 90, 0.3);
 }
 
-/* Zoom jauh: titik mini agar sebaran terlihat langsung, bukan kelompok angka. */
 .penanda.penanda-mini {
   border-width: 1px;
   box-shadow: 0 1px 3px rgba(18, 63, 90, 0.3);
@@ -716,7 +692,6 @@ body {
     0 1px 3px rgba(18, 63, 90, 0.3);
 }
 
-/* Laporan warga: belah ketupat, tetap memakai warna & ikon kategori. */
 .penanda-laporan {
   border-radius: 7px;
   transform: rotate(45deg);
@@ -726,7 +701,6 @@ body {
   transform: rotate(-45deg);
 }
 
-/* Legenda penanda kategori (ikon sama dengan marker peta). */
 .legenda-penanda {
   width: 20px;
   height: 20px;
@@ -753,7 +727,6 @@ body {
   border-color: #7B6530;
 }
 
-/* Bentuk sumber data: lingkaran untuk kejadian, belah ketupat untuk laporan. */
 .legenda-bentuk {
   width: 16px;
   height: 16px;
@@ -781,7 +754,6 @@ body {
   transform: rotate(-45deg);
 }
 
-/* Cincin tingkat kerawanan pada penanda dan legenda. */
 .legenda-cincin {
   width: 16px;
   height: 16px;
@@ -807,7 +779,6 @@ body {
   margin-top: 0;
 }
 
-/* Gradien Zona Bahaya sesuai warna kelas raster GEA. */
 .legenda-gradien {
   height: 10px;
   border: 1px solid var(--abu-200);
@@ -841,7 +812,6 @@ body {
 .legenda-gea-sedang { background: #f5f728; border-radius: 3px; }
 .legenda-gea-tinggi { background: #c83e4d; border-radius: 3px; }
 
-/* Tombol kecil daftar titik */
 .item-titik {
   display: flex;
   align-items: center;
@@ -871,7 +841,6 @@ body {
   white-space: nowrap;
 }
 
-/* ---------------- Responsif ---------------- */
 @media (max-width: 900px) {
   .navbar-admin {
     padding: 0.5rem 0.85rem;

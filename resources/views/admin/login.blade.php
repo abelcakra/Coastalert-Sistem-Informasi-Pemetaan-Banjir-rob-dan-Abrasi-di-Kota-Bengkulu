@@ -35,13 +35,11 @@
   <script type="module">
     import { api, auth, toast } from '{{ asset("admin/js/admin-common.js") }}';
 
-    /** Pindah ke dashboard dengan animasi perpindahan halaman. */
     const keDashboard = () => {
       if (window.transisiKe) window.transisiKe('{{ route("admin.dashboard") }}');
       else location.replace('{{ route("admin.dashboard") }}');
     };
 
-    // Bila sudah punya token yang valid, langsung ke dashboard
     if (auth.ada()) {
       api('/api/admin/cek', { auth: true })
         .then(() => keDashboard())

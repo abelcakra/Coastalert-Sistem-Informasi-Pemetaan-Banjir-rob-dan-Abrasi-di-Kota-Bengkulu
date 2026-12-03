@@ -9,7 +9,6 @@ use App\Services\WilayahService;
 use Illuminate\Console\Command;
 use Throwable;
 
-
 class SeedDummyReportsCommand extends Command
 {
     protected $signature = 'coastalert:seed-dummy-reports

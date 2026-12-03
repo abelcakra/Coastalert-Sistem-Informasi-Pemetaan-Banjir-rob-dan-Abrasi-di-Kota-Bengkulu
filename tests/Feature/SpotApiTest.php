@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Spot;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\Concerns\MakesCoastAlertData;
 use Tests\TestCase;

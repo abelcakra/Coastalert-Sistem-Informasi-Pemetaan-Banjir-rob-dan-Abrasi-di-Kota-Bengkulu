@@ -15,10 +15,8 @@
       <p>Ringkasan kondisi banjir rob dan abrasi di pesisir Kota Bengkulu berdasarkan data titik rawan yang tersedia.</p>
     </div>
 
-    <!-- Kartu ringkasan -->
     <section class="grid-4" id="kartuRingkasan" style="margin-bottom:1.5rem"></section>
 
-    <!-- Statistik Zona Bahaya -->
     <section class="kartu gea-panel">
       <h2>Zona Bahaya</h2>
       <div class="gea-grid" id="kartuGea">
@@ -26,7 +24,6 @@
       </div>
     </section>
 
-    <!-- Grafik -->
     <section class="grid-2" style="margin-bottom:1.5rem">
       <div class="kartu">
         <h2>Jumlah titik per kecamatan</h2>
@@ -38,7 +35,6 @@
       </div>
     </section>
 
-    <!-- Tabel rekap -->
     <section class="kartu">
       <h2>Rekapitulasi per kecamatan</h2>
       <div class="tabel-bungkus">

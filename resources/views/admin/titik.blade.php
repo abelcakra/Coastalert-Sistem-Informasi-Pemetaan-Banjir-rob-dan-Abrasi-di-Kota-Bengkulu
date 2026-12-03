@@ -10,7 +10,6 @@
   <div class="admin-tata">
     <div class="admin-utama">
       <main class="admin-isi">
-        <!-- Form tambah / edit titik -->
         <section class="kartu" id="kartuForm">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
             <h2 class="seksi-judul" id="judulForm" style="margin:0">Tambah titik lokasi</h2>
@@ -131,7 +130,6 @@
           </div>
         </section>
 
-        <!-- Daftar titik -->
         <section class="kartu">
           <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:.9rem">
             <h2 class="seksi-judul" style="margin:0">Daftar titik lokasi <span class="tag-kecil" id="jumlahTitik"></span></h2>
@@ -180,7 +178,6 @@
           </div>
         </section>
 
-        <!-- Import GIS -->
         <section class="grid-2">
           <div class="kartu">
             <h2>Import data GeoJSON</h2>
@@ -189,7 +186,7 @@
               Properti yang dikenali: nama, kecamatan, jenis (rob/abrasi), kategori,
               statusKoordinat, sumber, terverifikasi, tinggiRob, lajuAbrasi,
               luasTerdampakHa, kkTerdampak, tahun, tanggal, deskripsi. Kategori kosong
-              disimpan sebagai belum diverifikasi, bukan dipaksa menjadi Sedang.
+              disimpan sebagai belum diverifikasi.
             </p>
             <form id="formGeojson" style="display:flex;gap:.5rem;flex-wrap:wrap">
               <input type="file" id="fileGeojson" accept=".geojson,.json,application/json" style="max-width:250px" required />

@@ -1,8 +1,3 @@
-/**
- * admin-titik.js - Halaman kelola titik lokasi (titik rawan rob & abrasi).
- * Menampilkan daftar titik (ID, kategori, nama lokasi, kerawanan, koordinat, aksi),
- * menyediakan tambah/edit/hapus titik, serta import data GIS.
- */
 import {
   api,
   badgeJenis,
@@ -34,9 +29,6 @@ let semuaTitik = [];
 let pemilih = null;
 let idFokus = new URLSearchParams(location.search).get('fokus');
 
-/* =====================================================
-   Peta pemilih lokasi
-   ===================================================== */
 function siapkanPeta() {
   pemilih = buatPemilihLokasi({
     idPeta: 'petaAdmin',
@@ -62,9 +54,6 @@ function sinkronDariInput() {
   if (Number.isFinite(lat) && Number.isFinite(lng)) setKoordinat(lat, lng);
 }
 
-/* =====================================================
-   Form
-   ===================================================== */
 function isiPilihanKecamatan() {
   const daftar = [...new Set([...semuaTitik.map((s) => s.kecamatan), ...KECAMATAN_BENGKULU])]
     .filter(Boolean)
@@ -167,9 +156,6 @@ document.getElementById('formTitik').addEventListener('submit', async (e) => {
   }
 });
 
-/* =====================================================
-   Tabel titik
-   ===================================================== */
 function terapkanFilter() {
   const kategori = document.getElementById('filterKategori').value;
   const kerawanan = document.getElementById('filterKerawanan').value;
@@ -279,9 +265,6 @@ document.getElementById('tabelTitik').addEventListener('click', async (e) => {
   }
 });
 
-/* =====================================================
-   Import GIS
-   ===================================================== */
 function tampilkanHasil(hasil) {
   document.getElementById('hasilImport').style.display = 'block';
   document.getElementById('isiHasilImport').innerHTML = `
@@ -320,9 +303,6 @@ document.getElementById('formGeojson').addEventListener('submit', (e) =>
 );
 document.getElementById('formCsv').addEventListener('submit', (e) => unggah(e, '/api/import/csv', 'fileCsv'));
 
-/* =====================================================
-   Muat data
-   ===================================================== */
 async function muatTitik() {
   try {
     const { data } = await api('/api/spots');

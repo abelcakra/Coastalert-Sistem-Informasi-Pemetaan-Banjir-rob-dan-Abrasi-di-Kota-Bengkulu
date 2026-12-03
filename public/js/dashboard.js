@@ -1,11 +1,3 @@
-/**
- * dashboard.js - Halaman statistik dengan grafik Chart.js.
- *
- * Statistik mengikuti data titik rawan yang tersedia: jumlah per jenis,
- * sebaran per kecamatan, dan distribusi tingkat kerawanan. Nilai ukur
- * (tinggi rob, laju abrasi, luas, KK) ditampilkan sebagai "—" bila tidak
- * ada di sumber, bukan diisi angka perkiraan.
- */
 import { api, esc, format, toast } from './common.js';
 import { htmlStatistikGea } from './gea-stats.js?v=4';
 
@@ -152,7 +144,6 @@ async function muat() {
   }
 }
 
-/** Tunggu Chart.js selesai dimuat (defer), lalu gambar. */
 function mulai() {
   if (window.Chart) {
     Chart.defaults.font.family = '"Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif';

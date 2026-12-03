@@ -6,11 +6,6 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * The legacy application stored these two tables with camelCase columns.
-     * The DDL is kept intentionally close to the original MySQL schema so the
-     * existing records and API payloads can be used without a data rewrite.
-     */
     public function up(): void
     {
         DB::statement(<<<'SQL'

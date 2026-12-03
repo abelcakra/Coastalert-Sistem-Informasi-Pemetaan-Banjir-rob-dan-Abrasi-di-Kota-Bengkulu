@@ -11,10 +11,7 @@
 @endsection
 
 @section('content')
-  <!-- ===== AREA PETA FULLSCREEN ===== -->
   <div class="peta-fullscreen">
-
-    <!-- TOMBOL BUKA SIDEBAR -->
     <button class="btn-sidebar-toggle" id="btnBukaSidebar" title="Buka filter & daftar lokasi" aria-label="Filter peta">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -22,9 +19,7 @@
       <span>Filter</span>
     </button>
 
-    <!-- SIDEBAR FILTER -->
     <aside class="peta-sidebar" id="petaSidebar" aria-label="Panel filter">
-      <!-- Header sidebar -->
       <div class="sidebar-header">
         <span class="sidebar-judul">Filter & Lokasi</span>
         <button class="sidebar-tutup" id="btnTutupSidebar" title="Tutup panel" aria-label="Tutup">
@@ -34,7 +29,6 @@
         </button>
       </div>
 
-      <!-- Cari lokasi -->
       <div class="sidebar-blok">
         <label class="sidebar-label" for="cariTitik">Cari lokasi</label>
         <div class="sidebar-input-ikon">
@@ -45,7 +39,6 @@
         </div>
       </div>
 
-      <!-- Filter jenis -->
       <div class="sidebar-blok">
         <label class="sidebar-label" for="filterJenis">Jenis ancaman</label>
         <select id="filterJenis">
@@ -55,7 +48,6 @@
         </select>
       </div>
 
-      <!-- Filter kecamatan -->
       <div class="sidebar-blok">
         <label class="sidebar-label" for="filterKecamatan">Kecamatan</label>
         <select id="filterKecamatan">
@@ -63,7 +55,6 @@
         </select>
       </div>
 
-      <!-- Tingkat kerawanan -->
       <div class="sidebar-blok">
         <span class="sidebar-label">Tingkat kerawanan</span>
         <div class="sidebar-cek-grup">
@@ -73,7 +64,6 @@
         </div>
       </div>
 
-      <!-- Toggle layer -->
       <div class="sidebar-blok">
         <span class="sidebar-label">Layer peta</span>
 
@@ -96,26 +86,20 @@
         </div>
       </div>
 
-      <!-- Tombol reset -->
       <button class="sidebar-reset" id="resetFilter">Reset semua filter</button>
 
-      <!-- Divider -->
       <div class="sidebar-divider"></div>
 
-      <!-- Daftar titik -->
       <div class="sidebar-blok sidebar-daftar">
         <span class="sidebar-label">Daftar lokasi <span id="jumlahTitik" class="sidebar-count"></span></span>
         <div id="daftarTitik" class="sidebar-list"></div>
       </div>
     </aside>
 
-    <!-- OVERLAY gelap saat sidebar terbuka di mobile -->
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    <!-- PETA -->
     <div id="peta" class="peta-canvas"></div>
 
-    <!-- LEGENDA KECIL di pojok kanan bawah peta -->
     <div class="peta-legenda" id="petaLegenda">
       <button class="legenda-toggle" id="btnLegenda" title="Tampilkan/sembunyikan legenda">
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -177,8 +161,7 @@
         </section>
       </div>
     </div>
-
-  </div><!-- /peta-fullscreen -->
+  </div>
 @endsection
 
 @section('scripts')

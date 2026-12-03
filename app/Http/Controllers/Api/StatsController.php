@@ -8,9 +8,7 @@ use Illuminate\Http\JsonResponse;
 
 class StatsController extends Controller
 {
-    public function __construct(private readonly StatsService $stats)
-    {
-    }
+    public function __construct(private readonly StatsService $stats) {}
 
     public function index(): JsonResponse
     {
