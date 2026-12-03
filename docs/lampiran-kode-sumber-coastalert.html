@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Lampiran Kode Sumber Utama - COASTALERT</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 20mm 15mm;
+    @bottom-right {
+      content: counter(page);
+    }
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: #1e293b;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  .header-box {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+  .title-main {
+    font-size: 17pt;
+    font-weight: 700;
+    color: #0c4a6e;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    font-size: 10.5pt;
+    color: #475569;
+    margin: 0;
+    font-weight: 500;
+  }
+  h2 {
+    font-size: 13.5pt;
+    color: #0c4a6e;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 5px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 11.5pt;
+    color: #0369a1;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10.5pt;
+    color: #0f172a;
+    margin-top: 12px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 8px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 0 0 10px 0;
+    padding-left: 22px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 8.5pt;
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th {
+    background-color: #0c4a6e;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 7px;
+    border: 1px solid #0c4a6e;
+  }
+  td {
+    padding: 5px 7px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .badge-prio {
+    display: inline-block;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 8pt;
+    text-align: center;
+  }
+  .badge-a { background-color: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
+  .badge-b { background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+  .badge-c { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  
+  .code-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    margin: 12px 0 16px 0;
+    page-break-inside: avoid;
+    overflow: hidden;
+  }
+  .code-card-header {
+    background: #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .code-card-header .path {
+    font-family: 'Consolas', 'Courier New', monospace;
+    color: #0369a1;
+  }
+  .code-card-header .lines {
+    color: #64748b;
+  }
+  .code-card-body {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    padding: 10px 14px;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0;
+  }
+  .meta-table {
+    width: 100%;
+    margin: 6px 0 10px 0;
+    font-size: 8.5pt;
+    border-collapse: collapse;
+    background: #ffffff;
+  }
+  .meta-table td {
+    padding: 4px 8px;
+    border: 1px solid #e2e8f0;
+  }
+  .meta-table td.label {
+    width: 22%;
+    font-weight: 600;
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .flow-box {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 14px 0;
+    page-break-inside: avoid;
+  }
+  .flow-step {
+    display: inline-block;
+    background: #ffffff;
+    border: 1px solid #94a3b8;
+    border-left: 3px solid #0284c7;
+    padding: 6px 10px;
+    margin: 4px 6px 4px 0;
+    font-size: 8.5pt;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <div class="title-main">LAMPIRAN KODE SUMBER UTAMA</div>
+  <div class="subtitle">Dokumentasi Implementasi Kode Program Kunci — Proyek COASTALERT (Kota Bengkulu)</div>
+</div>
+
+<p>
+Lampiran ini memuat identifikasi dan representasi kode sumber utama dari sistem informasi geografis <strong>COASTALERT</strong> (<em>Sistem Informasi Geografis Pemetaan Partisipatif Sebaran Titik Rawan Banjir Rob dan Abrasi di Pesisir Kota Bengkulu</em>). Seluruh file dan baris program yang dicantumkan pada lampiran ini merupakan kode yang aktif digunakan dalam lingkungan sistem, mencakup routing, keamanan token autentikasi, validasi geospasial <em>ray casting</em>, manipulasi data spasial titik, verifikasi laporan partisipatif, komputasi statistik, integrasi AI lokal HARA, serta perenderan peta interaktif Leaflet.js.
+</p>
+
+<h2>1. Tabel Rekapitulasi Kode Sumber Terpilih</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 5%; text-align: center;">No.</th>
+      <th style="width: 24%;">Nama File (Path Relatif)</th>
+      <th style="width: 22%;">Bagian / Fungsi Kode</th>
+      <th style="width: 11%;">Nomor Baris</th>
+      <th style="width: 28%;">Fungsi Utama</th>
+      <th style="width: 10%; text-align: center;">Prioritas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="text-align: center;">1</td>
+      <td><code>routes/api.php</code></td>
+      <td>Grup REST API & Middleware</td>
+      <td>11–45</td>
+      <td>Pengaturan REST API endpoint publik & admin, token security, & rate limiter</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">2</td>
+      <td><code>app/Http/Middleware/EnsureAdminToken.php</code></td>
+      <td>Method <code>handle()</code></td>
+      <td>16–30</td>
+      <td>Intersepsi request & verifikasi validitas Bearer Token admin</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">3</td>
+      <td><code>app/Services/AdminAuthService.php</code></td>
+      <td>Method <code>login()</code>, <code>logout()</code>, <code>tokenValid()</code></td>
+      <td>34–74</td>
+      <td>Otentikasi admin, hashing SHA-256 token, rotasi token, dan session TTL</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">4</td>
+      <td><code>app/Services/WilayahService.php</code></td>
+      <td>Method <code>klasifikasi()</code> & <code>posisiDiCincin()</code></td>
+      <td>48–99, 161–183</td>
+      <td>Validasi geospasial <em>Ray-Casting Algorithm</em> terhadap batas Kota Bengkulu</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">5</td>
+      <td><code>app/Services/SpotService.php</code></td>
+      <td>Method <code>normalisasi()</code>, <code>buat()</code>, <code>ubah()</code></td>
+      <td>97–200, 205–226</td>
+      <td>Validasi spasial titik rawan, sanitasi input, dan operasi CRUD</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">6</td>
+      <td><code>app/Services/ReportService.php</code></td>
+      <td>Method <code>ubahStatus()</code> & <code>jadikanTitik</code></td>
+      <td>219–324</td>
+      <td>Transaksi database atomik verifikasi laporan & konversi ke titik rawan kanonikal</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">7</td>
+      <td><code>public/js/map.js</code></td>
+      <td>Inisialisasi Peta & <code>gambarTitik()</code></td>
+      <td>30–58, 176–202</td>
+      <td>Konstruksi peta Leaflet, styling marker dinamis, dan binding popup interaktif</td>
+      <td style="text-align: center;"><span class="badge-prio badge-a">A (Wajib)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">8</td>
+      <td><code>app/Services/ReportService.php</code></td>
+      <td>Method <code>buat()</code></td>
+      <td>26–111</td>
+      <td>Validasi pelaporan warga, pemeriksaan batas wilayah, & penyimpanan data</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">9</td>
+      <td><code>public/js/laporan.js</code></td>
+      <td>Event Submit & FormData Handling</td>
+      <td>39–94</td>
+      <td>Penanganan interaksi input form publik, koordinat Leaflet, dan unggah berkas</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">10</td>
+      <td><code>app/Services/StatsService.php</code></td>
+      <td>Method <code>bangun()</code></td>
+      <td>21–146</td>
+      <td>Agregasi matematis titik bencana, estimasi KK, rata-rata genangan, dan tren</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">11</td>
+      <td><code>app/Services/ChatService.php</code></td>
+      <td>Method <code>balas()</code></td>
+      <td>23–108</td>
+      <td>Integrasi asisten cerdas HARA dengan Ollama via HTTP Client (Streaming NDJSON)</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">12</td>
+      <td><code>public/js/chat.js</code></td>
+      <td>Fungsi <code>kirimPesan()</code> (Stream Reader)</td>
+      <td>156–235</td>
+      <td>Dekoder chunk stream NDJSON dan perenderan respons teks bertahap</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">13</td>
+      <td><code>app/Services/ImportService.php</code></td>
+      <td>Method <code>dariFeature()</code></td>
+      <td>16–97</td>
+      <td>Ekstraksi fitur spasial GeoJSON, point/centroid, dan normalisasi atribut GIS</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">14</td>
+      <td><code>app/Models/Spot.php</code></td>
+      <td>Class Model, <code>$fillable</code>, Accessor</td>
+      <td>20–74</td>
+      <td>Definisi skema Eloquent ORM titik rawan dan accessor status wilayah spasial</td>
+      <td style="text-align: center;"><span class="badge-prio badge-b">B (Utama)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">15</td>
+      <td><code>routes/web.php</code></td>
+      <td>Routing Web Publik & Admin Prefix</td>
+      <td>17–33</td>
+      <td>Pendaftaran rute antarmuka publik dan rute panel administrasi</td>
+      <td style="text-align: center;"><span class="badge-prio badge-c">C (Pendukung)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">16</td>
+      <td><code>app/Services/PhotoService.php</code></td>
+      <td>Method <code>validasi()</code></td>
+      <td>31–60</td>
+      <td>Pemeriksaan <em>magic bytes</em> citra (JPEG, PNG, WebP) guna mencegah spoofing</td>
+      <td style="text-align: center;"><span class="badge-prio badge-c">C (Pendukung)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">17</td>
+      <td><code>app/Services/ReportCodeService.php</code></td>
+      <td>Method <code>buat()</code></td>
+      <td>9–20</td>
+      <td>Algoritma pembangkit kode unik pelacakan laporan berformat <code>CL-xxxxxx</code></td>
+      <td style="text-align: center;"><span class="badge-prio badge-c">C (Pendukung)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">18</td>
+      <td><code>public/js/peta-common.js</code></td>
+      <td>Konstanta Batas & <code>filterTitik()</code></td>
+      <td>10–65</td>
+      <td>Batasan koordinat (<em>bounds</em>), zoom level, dan penyaringan multi-kriteria</td>
+      <td style="text-align: center;"><span class="badge-prio badge-c">C (Pendukung)</span></td>
+    </tr>
+    <tr>
+      <td style="text-align: center;">19</td>
+      <td><code>app/Http/Controllers/Api/ReportController.php</code></td>
+      <td>Method <code>store()</code>, <code>update()</code>, <code>lacak()</code></td>
+      <td>17–65</td>
+      <td>Controller REST API penanganan request pelaporan dan verifikasi</td>
+      <td style="text-align: center;"><span class="badge-prio badge-c">C (Pendukung)</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="page-break"></div>
+
+<h2>2. Rincian dan Potongan Kode Sumber Terpilih</h2>
+
+<h3>KELOMPOK A: KODE INTI SISTEM (WAJIB DIMASUKKAN)</h3>
+
+<h4>1. Routing REST API Sistem & Perlindungan Akses</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>routes/api.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 11 – 45 (35 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Mendefinisikan seluruh REST API endpoint untuk frontend publik dan panel admin dengan middleware keamanan.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td>Cetak biru arsitektur komunikasi sistem CoastAlert yang menerapkan autentikasi token dan proteksi laju request.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">routes/api.php</span>
+    <span class="lines">Baris 11 – 45</span>
+  </div>
+  <pre class="code-card-body">Route::middleware('api.nostore')->group(function () {
+    Route::post('/admin/login', [AdminAuthController::class, 'login'])
+        ->middleware('throttle.legacy:login-admin,10,900');
+    Route::post('/admin/logout', [AdminAuthController::class, 'logout'])
+        ->middleware('admin.token');
+    Route::get('/admin/cek', [AdminAuthController::class, 'cek'])
+        ->middleware('admin.token');
+
+    Route::get('/spots', [SpotController::class, 'index']);
+    Route::get('/spots/{id}', [SpotController::class, 'show']);
+    Route::post('/spots', [SpotController::class, 'store'])->middleware('admin.token');
+    Route::put('/spots/{id}', [SpotController::class, 'update'])->middleware('admin.token');
+    Route::delete('/spots/{id}', [SpotController::class, 'destroy'])->middleware('admin.token');
+
+    Route::post('/reports', [ReportController::class, 'store'])
+        ->middleware('throttle.legacy:kirim-laporan,10,900');
+    Route::get('/reports/publik', [ReportController::class, 'publik']);
+    Route::get('/reports/lacak/{kode}', [ReportController::class, 'lacak'])
+        ->middleware('throttle.legacy:lacak-laporan,30,600');
+    Route::get('/reports', [ReportController::class, 'index'])->middleware('admin.token');
+    Route::patch('/reports/{id}', [ReportController::class, 'update'])->middleware('admin.token');
+    Route::delete('/reports/{id}', [ReportController::class, 'destroy'])->middleware('admin.token');
+
+    Route::get('/stats', [StatsController::class, 'index']);
+    Route::get('/stats/admin', [StatsController::class, 'admin'])->middleware('admin.token');
+    Route::get('/stats/meta', [StatsController::class, 'meta']);
+
+    Route::post('/import/geojson', [ImportController::class, 'geojson'])->middleware('admin.token');
+    Route::post('/import/csv', [ImportController::class, 'csv'])->middleware('admin.token');
+
+    Route::get('/chat/status', [ChatController::class, 'status'])
+        ->middleware('throttle.legacy:chat-status,60,60');
+    Route::post('/chat', [ChatController::class, 'store'])
+        ->middleware('throttle.legacy:chat,20,600');
+});</pre>
+</div>
+
+<h4>2. Middleware Proteksi Endpoint Administrator</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>app/Http/Middleware/EnsureAdminToken.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 16 – 30 (15 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Mencegat HTTP request pada endpoint privat admin dan memverifikasi validitas Bearer Token.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td>Membuktikan implementasi keamanan otorisasi sistem sesuai hasil pengujian fungsional modul autentikasi (TC04/TC05).</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code / Teks Kode</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">app/Http/Middleware/EnsureAdminToken.php</span>
+    <span class="lines">Baris 16 – 30</span>
+  </div>
+  <pre class="code-card-body">public function handle(Request $request, Closure $next): Response
+{
+    $token = $this->auth->tokenDariRequest($request);
+
+    if (! $this->auth->tokenValid($token)) {
+        return response()->json(
+            ['error' => 'Akses ditolak. Silakan login sebagai admin.'],
+            401,
+        );
+    }
+
+    $request->attributes->set('admin_token', $token);
+
+    return $next($request);
+}</pre>
+</div>
+
+<h4>3. Otentikasi dan Manajemen Sesi Administrator</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>app/Services/AdminAuthService.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 34 – 74 (41 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Penerbitan token 24-byte acak, penyimpanan hash SHA-256 pada database, dan validasi sesi aktif.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td>Menunjukkan mekanisme keamanan stateless session yang aman tanpa menyimpan token mentah di basis data.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">app/Services/AdminAuthService.php</span>
+    <span class="lines">Baris 34 – 74</span>
+  </div>
+  <pre class="code-card-body">public function login(string $password): ?string
+{
+    if (! $this->siap() || ! $this->passwordCocok($password)) {
+        return null;
+    }
+
+    $token = bin2hex(random_bytes(24));
+    $now = now();
+
+    AdminToken::query()->where('expires_at', '<=', $now)->delete();
+    AdminToken::query()->create([
+        'token_hash' => hash('sha256', $token),
+        'expires_at' => $now->copy()->addMinutes((int) config('coastalert.admin_token_ttl_minutes', 480)),
+        'created_at' => $now,
+    ]);
+
+    return $token;
+}
+
+public function logout(?string $token): bool
+{
+    if (! $token) {
+        return false;
+    }
+
+    return AdminToken::query()
+        ->where('token_hash', hash('sha256', $token))
+        ->delete() > 0;
+}
+
+public function tokenValid(?string $token): bool
+{
+    if (! $token) {
+        return false;
+    }
+
+    return AdminToken::query()
+        ->where('token_hash', hash('sha256', $token))
+        ->where('expires_at', '>', now())
+        ->exists();
+}</pre>
+</div>
+
+<div class="page-break"></div>
+
+<h4>4. Algoritma Validasi Geospasial Ray-Casting Batas Wilayah</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>app/Services/WilayahService.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 48 – 99 & 161 – 183 (75 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Memeriksa koordinat titik berada di dalam batas Kota Bengkulu dengan algoritma ray casting dan penanganan pulau/lubang.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td><strong>Landasan logika geospasial utama</strong> yang memvalidasi integritas data koordinat SIG CoastAlert.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code (Sangat Direkomendasikan)</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">app/Services/WilayahService.php</span>
+    <span class="lines">Baris 48 – 99, 161 – 183</span>
+  </div>
+  <pre class="code-card-body">public function klasifikasi(mixed $lat, mixed $lng): Lokasi
+{
+    if ($lat === null || $lat === '' || $lng === null || $lng === '') {
+        return new Lokasi('manual', 'Koordinat kosong.');
+    }
+    // ... pengecekan tipe numerik dan rentang koordinat ...
+    $la = (float) $lat;
+    $ln = (float) $lng;
+
+    foreach ($this->poligon() as $poly) {
+        $outer = $this->posisiDiCincin($ln, $la, $poly[0]);
+
+        if ($outer === 'tepi') {
+            return new Lokasi('dalam');
+        }
+        if ($outer !== 'dalam') {
+            continue;
+        }
+
+        $diLubang = false;
+        foreach (array_slice($poly, 1) as $hole) {
+            $posisi = $this->posisiDiCincin($ln, $la, $hole);
+            if ($posisi === 'tepi') {
+                return new Lokasi('dalam');
+            }
+            if ($posisi === 'dalam') {
+                $diLubang = true;
+                break;
+            }
+        }
+
+        if (! $diLubang) {
+            return new Lokasi('dalam');
+        }
+    }
+
+    return new Lokasi('luar');
+}
+
+private function posisiDiCincin(float $lng, float $lat, array $ring): string
+{
+    $dalam = false;
+    $jumlah = count($ring);
+
+    for ($i = 0, $j = $jumlah - 1; $i < $jumlah; $j = $i++) {
+        [$xi, $yi] = $ring[$i];
+        [$xj, $yj] = $ring[$j];
+
+        if ($this->diSegmen($lng, $lat, $xi, $yi, $xj, $yj)) {
+            return 'tepi';
+        }
+
+        $memotong = (($yi > $lat) !== ($yj > $lat))
+            && $lng < ((($xj - $xi) * ($lat - $yi)) / ($yj - $yi)) + $xi;
+
+        if ($memotong) {
+            $dalam = ! $dalam;
+        }
+    }
+
+    return $dalam ? 'dalam' : 'luar';
+}</pre>
+</div>
+
+<h4>5. Verifikasi Laporan & Konversi Titik Transaksional</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>app/Services/ReportService.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 249 – 320 (72 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Transaksi atomik persetujuan laporan dan konversi otomatis menjadi titik rawan kanonikal dengan ID <code>lpr_*</code>.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td><strong>Fitur inti partisipasi masyarakat</strong> yang menjamin konsistensi data antara laporan warga dan titik peta.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">app/Services/ReportService.php</span>
+    <span class="lines">Baris 249 – 320</span>
+  </div>
+  <pre class="code-card-body">if (Legacy::boolean($body['jadikanTitik'] ?? false) && $statusEfektif === 'diverifikasi') {
+    $idTitik = Legacy::idTitikLaporan($laporanLama->id);
+    $spot = Spot::query()->where('id', $idTitik)->lockForUpdate()->first();
+
+    if ($spot === null) {
+        if ($laporan->lat === null || $laporan->lng === null) {
+            throw new HttpException(400, 'Koordinat laporan kosong sehingga tidak dapat dijadikan titik.');
+        }
+
+        $lat = (float) $laporan->lat;
+        $lng = (float) $laporan->lng;
+        if (! is_finite($lat) || ! is_finite($lng) || $lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
+            throw new HttpException(400, 'Koordinat laporan tidak valid sehingga tidak dapat dijadikan titik.');
+        }
+
+        if ($this->wilayah->klasifikasi($lat, $lng)->status !== 'dalam') {
+            throw new HttpException(400, 'Laporan tidak dapat dijadikan titik karena lokasinya di luar batas Kota Bengkulu.');
+        }
+
+        $now = now();
+        $nama = mb_substr(Legacy::teks($laporan->alamat ?: 'Laporan '.($laporan->namaPelapor ?: 'warga')), 0, 150);
+        $kecamatan = mb_substr(Legacy::teks($laporan->kecamatan ?: 'Belum diketahui'), 0, 100);
+        $sumber = mb_substr('Laporan warga terverifikasi ['.$laporan->id.']: '.($laporan->namaPelapor ?: 'tanpa nama'), 0, 200);
+
+        $spot = Spot::query()->create([
+            'id' => $idTitik,
+            'nama' => $nama,
+            'kecamatan' => $kecamatan,
+            'jenis' => $laporan->jenis,
+            'jenisAncaman' => Legacy::jenisAncaman($laporan->jenis), // Pemetaan kanonikal
+            'kategori' => null,
+            'statusKoordinat' => 'perkiraan',
+            'lat' => $lat,
+            'lng' => $lng,
+            'deskripsi' => $laporan->deskripsi,
+            'sumber' => $sumber,
+            'terverifikasi' => true,
+            'createdAt' => $now,
+            'updatedAt' => $now,
+        ]);
+
+        $spotDibuat = true;
+    }
+}</pre>
+</div>
+
+<div class="page-break"></div>
+
+<h4>6. Inisialisasi Peta Leaflet & Rendering Penanda Spasial</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>public/js/map.js</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 31 – 57, 176 – 202 (54 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Konfigurasi kanvas Leaflet, grouping layer rob/abrasi/laporan, dan plotting marker dinamis dengan binding popup.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td>Implementasi antarmuka spasial interaktif publik pada halaman utama SIG CoastAlert.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">public/js/map.js</span>
+    <span class="lines">Baris 31 – 57, 176 – 200</span>
+  </div>
+  <pre class="code-card-body">const peta = L.map('peta', {
+  zoomControl: false,
+  maxBounds: BATAS_PESISIR.pad(1.5),
+  maxBoundsViscosity: 0.65,
+}).setView(PUSAT_PESISIR, 12);
+
+L.control.zoom({ position: 'topright' }).addTo(peta);
+
+L.tileLayer(URL_OSM, { maxZoom: 19, attribution: ATRIBUSI })
+  .on('tileerror', () => toast('Peta dasar gagal dimuat. Periksa koneksi internet.', 'gagal'))
+  .addTo(peta);
+
+const lapisan = {
+  rob: L.layerGroup(),
+  abrasi: L.layerGroup(),
+  laporan: L.layerGroup(),
+};
+lapisan.rob.addTo(peta);
+lapisan.abrasi.addTo(peta);
+lapisan.laporan.addTo(peta);
+
+function gambarTitik(rows) {
+  lapisan.rob.clearLayers();
+  lapisan.abrasi.clearLayers();
+  indeksPenanda = new Map();
+
+  for (const s of rows) {
+    const jenis = normalJenis(s.jenis);
+    const ukuran = ukuranPenanda(s);
+    const judul = `${s.nama} | ${labelJenis(jenis, s.jenisAncaman)}`;
+    const penanda = L.marker([s.lat, s.lng], {
+      icon: buatIkon(s),
+      riseOnHover: true,
+      keyboard: true,
+      title: judul,
+    });
+
+    penanda.on('click', pastikanZoomPopup);
+    penanda.bindPopup(popupTitik(s), { maxWidth: 340, maxHeight: 420, autoPan: false });
+    penanda.bindTooltip(judul, { direction: 'top', offset: [0, -ukuran / 2 - 2] });
+    (jenis === 'rob' ? lapisan.rob : lapisan.abrasi).addLayer(penanda);
+    indeksPenanda.set(s.id, penanda);
+  }
+}</pre>
+</div>
+
+<h4>7. Integrasi Asisten Cerdas HARA dengan Server Ollama (Streaming NDJSON)</h4>
+<table class="meta-table">
+  <tr><td class="label">Nama File</td><td><code>app/Services/ChatService.php</code></td></tr>
+  <tr><td class="label">Nomor Baris</td><td>Baris 53 – 93 (41 baris)</td></tr>
+  <tr><td class="label">Fungsi Kode</td><td>Menghubungkan aplikasi web dengan LLM lokal via HTTP Client streaming dan penanganan status server.</td></tr>
+  <tr><td class="label">Alasan Penting</td><td>Menunjukkan implementasi teknologi kecerdasan artifisial lokal berbasis konteks pengetahuan bencana pesisir.</td></tr>
+  <tr><td class="label">Rekomendasi</td><td><strong>Screenshot VS Code</strong></td></tr>
+</table>
+
+<div class="code-card">
+  <div class="code-card-header">
+    <span class="path">app/Services/ChatService.php</span>
+    <span class="lines">Baris 53 – 93</span>
+  </div>
+  <pre class="code-card-body">try {
+    $ollama = Http::withOptions(['stream' => true])
+        ->timeout((int) config('coastalert.ollama_timeout', 120))
+        ->connectTimeout(10)
+        ->acceptJson()
+        ->post($url.'/api/chat', [
+            'model' => $model,
+            'messages' => $messages,
+            'stream' => true,
+            'keep_alive' => '30m',
+            'options' => [
+                'temperature' => (float) config('coastalert.ollama_temperature', 0.3),
+                'num_ctx' => (int) config('coastalert.ollama_num_ctx', 16384),
+                'num_predict' => (int) config('coastalert.ollama_num_predict', 512),
+            ],
+        ]);
+} catch (ConnectionException $e) {
+    Log::error('[chat] Gagal menghubungi Ollama di '.$url.': '.$e->getMessage());
+
+    return response()->json(['error' => $this->pesanTidakTersedia()], 503);
+}
+
+if (! $ollama->successful()) {
+    return response()->json(['error' => $this->pesanTidakTersedia()], 502);
+}
+
+$body = $ollama->toPsrResponse()->getBody();
+return response()->stream(function () use ($body): void {
+    while (! $body->eof()) {
+        $bagian = $body->read(8192);
+        echo $bagian;
+        flush();
+    }
+});</pre>
+</div>
+
+<div class="page-break"></div>
+
+<h2>3. Rekomendasi Urutan Pengambilan Screenshot di VS Code</h2>
+
+<p>
+Untuk menyusun dokumentasi visual yang profesional pada buku laporan Capstone Project, disarankan mengambil tangkapan layar (<em>screenshot</em>) sesuai alur logika arsitektur sistem berikut:
+</p>
+
+<div class="flow-box">
+  <div class="flow-step">1. <code>routes/api.php</code> (Routing API)</div> &rarr;
+  <div class="flow-step">2. <code>EnsureAdminToken.php</code> (Keamanan Token)</div> &rarr;
+  <div class="flow-step">3. <code>AdminAuthService.php</code> (Manajemen Sesi)</div> &rarr;
+  <div class="flow-step">4. <code>WilayahService.php</code> (Validasi Ray Casting)</div><br>
+  &darr;<br>
+  <div class="flow-step">5. <code>Spot.php</code> & <code>SpotService.php</code> (CRUD Titik)</div> &rarr;
+  <div class="flow-step">6. <code>map.js</code> (Peta Leaflet Interaktif)</div> &rarr;
+  <div class="flow-step">7. <code>ReportService.php</code> (Verifikasi Laporan)</div> &rarr;
+  <div class="flow-step">8. <code>StatsService.php</code> & <code>ChatService.php</code> (Analitik & AI)</div>
+</div>
+
+<h3>Petunjuk Teknis Pengambilan Gambar di VS Code:</h3>
+<ol>
+  <li><strong>Tema Tampilan:</strong> Gunakan tema dengan kontras tajam seperti <em>Dark+ (default dark)</em> atau <em>Light+</em> (sesuaikan dengan format cetak dokumen).</li>
+  <li><strong>Ukuran Huruf (Font):</strong> Atur ukuran font editor pada 13–14 pt menggunakan font monospace berjarak tegas (<em>Consolas</em> atau <em>Cascadia Code</em>).</li>
+  <li><strong>Nomor Baris (Line Numbers):</strong> Pastikan nomor baris pada sisi kiri editor terlihat jelas untuk membuktikan keaslian implementasi kode program.</li>
+  <li><strong>Sembunyikan Panel Eksternal:</strong> Tekan <code>Ctrl + B</code> untuk menyembunyikan Sidebar Explorer dan <code>Ctrl + `</code> untuk menyembunyikan Terminal sebelum mengambil tangkapan layar.</li>
+  <li><strong>Penamaan Berkas Tangkapan Layar:</strong>
+    <ul>
+      <li><code>lampiran-kode-01-routing-api.png</code></li>
+      <li><code>lampiran-kode-02-middleware-auth.png</code></li>
+      <li><code>lampiran-kode-03-admin-auth-service.png</code></li>
+      <li><code>lampiran-kode-04-wilayah-service-raycasting.png</code></li>
+      <li><code>lampiran-kode-05-report-service-verifikasi.png</code></li>
+      <li><code>lampiran-kode-06-leaflet-map-init.png</code></li>
+      <li><code>lampiran-kode-07-chat-service-ollama.png</code></li>
+    </ul>
+  </li>
+</ol>
+
+</body>
+</html>

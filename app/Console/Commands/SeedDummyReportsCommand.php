@@ -9,17 +9,7 @@ use App\Services\WilayahService;
 use Illuminate\Console\Command;
 use Throwable;
 
-/**
- * Membuat 10 laporan dummy untuk demo/testing CoastAlert.
- *
- * Laporan dibuat melalui ReportService agar validasi, kode laporan, dan
- * aturan bisnis yang sama dengan laporan warga tetap dipakai. Seluruh
- * laporan berstatus pending dan tidak pernah membuat/mengubah data spots.
- *
- * Penanda dummy yang stabil adalah awalan kontak "0800-0000-" (bukan nomor
- * seluler nyata). Perintah aman dijalankan berulang: laporan dengan kontak
- * yang sudah ada akan dilewati.
- */
+
 class SeedDummyReportsCommand extends Command
 {
     protected $signature = 'coastalert:seed-dummy-reports

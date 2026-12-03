@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BAB IV Pengujian Sistem - COASTALERT</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 20mm 15mm 20mm 15mm;
+    @bottom-right {
+      content: counter(page);
+    }
+  }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    color: #1e293b;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+  .header-box {
+    border-bottom: 2px solid #0284c7;
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  .title-main {
+    font-size: 18pt;
+    font-weight: 700;
+    color: #0c4a6e;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .subtitle {
+    font-size: 11pt;
+    color: #475569;
+    margin: 0;
+    font-weight: 500;
+  }
+  h2 {
+    font-size: 14pt;
+    color: #0c4a6e;
+    border-bottom: 1px solid #cbd5e1;
+    padding-bottom: 6px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #0369a1;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 11pt;
+    color: #0f172a;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 10px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 0 0 12px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 16px 0;
+    font-size: 9pt;
+    page-break-inside: auto;
+  }
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th {
+    background-color: #0c4a6e;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 7px 8px;
+    border: 1px solid #0c4a6e;
+  }
+  td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+  }
+  .subhead-row {
+    background-color: #e2e8f0 !important;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .badge-lulus {
+    display: inline-block;
+    background-color: #dcfce7;
+    color: #15803d;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 8.5pt;
+    border: 1px solid #86efac;
+  }
+  .code-block {
+    background: #0f172a;
+    color: #f8fafc;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 8pt;
+    line-height: 1.45;
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    margin: 10px 0 16px 0;
+    white-space: pre;
+    border: 1px solid #334155;
+    page-break-inside: avoid;
+  }
+  .caption {
+    font-size: 9pt;
+    font-weight: 600;
+    color: #475569;
+    margin-top: -6px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .formula-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #0284c7;
+    padding: 10px 16px;
+    margin: 12px 0;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    font-size: 11pt;
+    text-align: center;
+    page-break-inside: avoid;
+  }
+  .alert-box {
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-left: 4px solid #16a34a;
+    padding: 10px 14px;
+    margin: 14px 0;
+    font-size: 9.5pt;
+    page-break-inside: avoid;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<div class="header-box">
+  <div class="title-main">BAB IV HASIL DAN PEMBAHASAN</div>
+  <div class="subtitle">Sistem Informasi Geografis Pemetaan Partisipatif Sebaran Titik Rawan Banjir Rob dan Abrasi di Pesisir Kota Bengkulu (COASTALERT)</div>
+</div>
+
+<h2>4.3 Pengujian Sistem</h2>
+
+<p>
+Pengujian sistem merupakan tahapan krusial dalam siklus pengembangan perangkat lunak yang bertujuan untuk memverifikasi dan memvalidasi bahwa sistem informasi geografis <strong>COASTALERT</strong> telah beroperasi sesuai dengan kebutuhan fungsional dan nonfungsional yang telah ditetapkan sebelumnya. Melalui pengujian ini, kesesuaian antara masukan (<em>input</em>), proses logika pengolahan, dan keluaran (<em>output</em>) diuji secara komprehensif guna memastikan keandalan, integritas data geospasial, keamanan hak akses, serta kelayakan aplikasi sebelum diimplementasikan secara penuh.
+</p>
+
+<p>Pendekatan pengujian pada penelitian ini dibagi menjadi tiga bagian utama, yaitu:</p>
+<ol>
+  <li><strong>Pengujian Fungsional (<em>Black-Box Testing</em>):</strong> Pengujian berbasis skenario masukan dan keluaran antarmuka tanpa memeriksa struktur kode internal secara langsung.</li>
+  <li><strong>Pengujian Otomatis (<em>Automated Testing</em>):</strong> Pengujian regresi otomatis berbasis framework PHPUnit yang mencakup <em>feature testing</em> dan <em>unit testing</em> pada seluruh komponen controller, service, dan basis data.</li>
+  <li><strong>Pengujian Nonfungsional:</strong> Evaluasi aspek teknis penunjang seperti responsivitas antarmuka (<em>responsive layout</em>), waktu tanggap (<em>response time</em>), serta mekanisme keamanan (<em>security and access control</em>).</li>
+</ol>
+
+<h3>4.3.1 Pengujian Fungsional (<em>Black-Box Testing</em>)</h3>
+
+<p>
+Pengujian fungsional dilakukan dengan menerapkan metode <em>Black-Box Testing</em>. Pengujian mencakup enam kelompok fungsional utama aplikasi COASTALERT: Autentikasi dan Hak Akses, Halaman Publik, Fitur Geospasial, Pelaporan Masyarakat, Panel Administrator, serta Asisten Informasi Cerdas HARA.
+</p>
+
+<p><strong>Tabel 4.1 Hasil Pengujian Fungsional (<em>Black-Box Testing</em>) COASTALERT</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 8%;">Kode</th>
+      <th style="width: 17%;">Fitur</th>
+      <th style="width: 32%;">Skenario Pengujian</th>
+      <th style="width: 33%;">Hasil yang Diharapkan</th>
+      <th style="width: 10%; text-align: center;">Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="subhead-row">
+      <td colspan="5">A. Autentikasi dan Hak Akses</td>
+    </tr>
+    <tr>
+      <td><strong>TC01</strong></td>
+      <td>Login Administrator</td>
+      <td>Memasukkan kata sandi administrator yang valid pada formulir login admin (<code>/admin/login</code>).</td>
+      <td>Sistem memverifikasi kredensial, menerbitkan token sesi <em>bearer</em>, dan mengarahkan pengguna ke Dashboard Administrator (<code>/admin/dashboard</code>).</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC02</strong></td>
+      <td>Login Kredensial Salah</td>
+      <td>Memasukkan kata sandi administrator yang salah atau tidak terdaftar.</td>
+      <td>Sistem menolak proses autentikasi, mengembalikan status HTTP 401 Unauthorized, dan menampilkan pesan kesalahan "Password salah."</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC03</strong></td>
+      <td>Pembatasan Percobaan Login (<em>Rate Limiting</em>)</td>
+      <td>Melakukan percobaan login yang gagal sebanyak lebih dari 10 kali secara berturut-turut dalam rentang 15 menit.</td>
+      <td>Sistem mengaktifkan pembatasan laju permintaan (<em>rate limiter</em>), menolak request berikutnya dengan status HTTP 429 Too Many Requests, dan mencegah serangan <em>brute-force</em>.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC04</strong></td>
+      <td>Proteksi Halaman Administrator</td>
+      <td>Mengakses URL panel administrasi (<code>/admin/dashboard</code>, <code>/admin/peta</code>, <code>/admin/titik</code>, <code>/admin/verifikasi</code>) tanpa sesi login aktif.</td>
+      <td>Sistem mendeteksi ketiadaan token sesi valid, membatalkan rendering halaman privat, dan mengarahkan peramban kembali ke halaman <code>/admin/login</code>.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC05</strong></td>
+      <td>Proteksi Endpoint API Mutasi Data</td>
+      <td>Mengirimkan permintaan HTTP (POST, PUT, PATCH, DELETE) ke endpoint API admin tanpa menyertakan <em>Bearer Token</em>.</td>
+      <td>Sistem menolak pemrosesan mutasi data dengan respon status HTTP 401 dan pesan JSON "Akses ditolak. Silakan login sebagai admin."</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC06</strong></td>
+      <td>Logout Administrator</td>
+      <td>Menekan tombol keluar (<em>logout</em>) dari antarmuka panel administrasi.</td>
+      <td>Sistem menghapus token sesi aktif dari basis data tabel <code>admin_tokens</code>, membersihkan penyimpanan lokal peramban, dan mencabut otorisasi akses.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+
+    <tr class="subhead-row">
+      <td colspan="5">B. Halaman Publik</td>
+    </tr>
+    <tr>
+      <td><strong>TC07</strong></td>
+      <td>Akses Halaman Beranda</td>
+      <td>Mengakses rute utama (<code>/</code>) melalui peramban web.</td>
+      <td>Sistem menyajikan halaman beranda dengan tata letak lengkap (<em>hero section</em>, navigasi semantik, kartu ringkasan informasi pesisir Kota Bengkulu, dan tombol aksi).</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC08</strong></td>
+      <td>Akses Peta Interaktif Publik</td>
+      <td>Membuka halaman peta interaktif (<code>/peta</code>).</td>
+      <td>Sistem memuat peta Leaflet.js secara utuh dengan penanda sebaran banjir rob dan abrasi, kontrol filter layer, legenda warna, serta panel daftar titik lokasi.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC09</strong></td>
+      <td>Akses Dashboard Statistik</td>
+      <td>Mengakses halaman dashboard publik (<code>/dashboard</code>).</td>
+      <td>Sistem menyajikan visualisasi analitik data meliputi <em>donut chart</em> jenis bencana, <em>progress bar</em> kerawanan, grafik batang per kecamatan, tren kejadian, dan ringkasan Zona Bahaya GEA.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC10</strong></td>
+      <td>Akses Formulir Lapor Kejadian</td>
+      <td>Membuka halaman pelaporan masyarakat (<code>/laporan</code>).</td>
+      <td>Sistem menampilkan antarmuka pelaporan kejadian bencana, peta pemilihan koordinat interaktif, kolom input identitas pelapor, deskripsi, dan tombol unggah berkas foto.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC11</strong></td>
+      <td>Akses Pelacakan Status Laporan</td>
+      <td>Membuka halaman pelacakan laporan (<code>/status</code>).</td>
+      <td>Sistem menampilkan antarmuka pencarian laporan warga berbasis kode unik disertai petunjuk format penulisan kode pelacak.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC12</strong></td>
+      <td>Tampilan Widget Asisten HARA</td>
+      <td>Membuka sembarang halaman publik yang memuat widget chat asisten informasi.</td>
+      <td>Sistem menyajikan tombol mengambang (<em>floating button</em>) asisten informasi HARA di pojok kanan bawah yang responsif terhadap interaksi pengguna.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+
+    <tr class="subhead-row">
+      <td colspan="5">C. Fitur Geospasial</td>
+    </tr>
+    <tr>
+      <td><strong>TC13</strong></td>
+      <td>Pemuatan Peta Dasar (<em>Base Map</em>)</td>
+      <td>Menguji pemuatan layer peta dasar pada peta Leaflet.</td>
+      <td>Peta berhasil merender ubin peta (<em>tiles</em>) OpenStreetMap (OSM) dan Citra Satelit Esri World Imagery secara bergantian tanpa distorsi tampilan.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC14</strong></td>
+      <td>Visualisasi Penanda Titik Rawan</td>
+      <td>Memuat data inventarisasi titik rawan pada peta.</td>
+      <td>Peta menampilkan penanda (<em>marker</em>) titik banjir rob dengan warna biru dan titik abrasi dengan warna emas (<em>sand</em>) sesuai koordinat geografis presisi di pesisir Kota Bengkulu.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC15</strong></td>
+      <td>Interaksi <em>Popup</em> Informasi Titik</td>
+      <td>Mengklik salah satu penanda titik rawan pada peta.</td>
+      <td>Sistem menampilkan jendela informasi (<em>popup</em>) berisi nama lokasi, jenis ancaman, tingkat kerawanan, estimasi tinggi genangan/laju abrasi, jumlah KK terdampak, serta instansi sumber data.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC16</strong></td>
+      <td>Penyaringan Berdasarkan Jenis Ancaman</td>
+      <td>Memilih filter jenis "Banjir Rob" atau "Abrasi dan Gelombang Ekstrim" pada bilah kontrol peta.</td>
+      <td>Penanda pada peta dan daftar titik lokasi secara dinamis tersaring seketika (<em>real-time</em>) sesuai jenis bencana yang dipilih tanpa memicu pemuatan ulang (<em>reload</em>) halaman.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC17</strong></td>
+      <td>Penyaringan Berdasarkan Kerawanan</td>
+      <td>Memilih filter tingkat kerawanan "Rendah", "Sedang", atau "Tinggi".</td>
+      <td>Sistem menyaring penanda peta dan hanya menampilkan titik yang memiliki tingkat risiko kerawanan yang dipilih.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC18</strong></td>
+      <td>Overlay Layer Zona Bahaya GEA</td>
+      <td>Mengaktifkan opsi layer Zona Bahaya GEA InaRISK pada layer control peta.</td>
+      <td>Sistem menampilkan hamparan (<em>overlay</em>) citra raster zona bahaya gelombang ekstrem dan abrasi beropasitas transparan di atas wilayah pesisir Kota Bengkulu.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC19</strong></td>
+      <td>Validasi Batas Wilayah Administrasi</td>
+      <td>Menentukan koordinat lokasi kejadian di luar batas polygon administrasi Kota Bengkulu pada form laporan.</td>
+      <td>Sistem melalui <code>WilayahService</code> mendeteksi koordinat berada di luar wilayah Kota Bengkulu dan menolak konversi menjadi titik aktif atau mengarsipkannya secara otomatis.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+
+    <tr class="subhead-row">
+      <td colspan="5">D. Pelaporan Masyarakat</td>
+    </tr>
+    <tr>
+      <td><strong>TC20</strong></td>
+      <td>Pengiriman Laporan Valid</td>
+      <td>Mengisi seluruh kolom formulir laporan dengan data valid, memilih titik koordinat di pesisir Kota Bengkulu, dan melampirkan berkas foto sah.</td>
+      <td>Sistem menyimpan laporan dengan status awal "pending", menyimpan berkas foto ke direktori publik, dan menerbitkan kode pelacakan unik berformat <code>CL-xxxxxx</code>.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC21</strong></td>
+      <td>Validasi Kolom Wajib Pelaporan</td>
+      <td>Mengirimkan formulir dengan mengosongkan nama pelapor, jenis laporan, atau deskripsi kejadian.</td>
+      <td>Sistem menolak pengiriman data dan menampilkan pesan validasi bahwa seluruh isian wajib harus dilengkapi oleh pelapor.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC22</strong></td>
+      <td>Validasi Koordinat Lokasi</td>
+      <td>Mengirimkan formulir laporan tanpa memilih titik koordinat pada peta Leaflet (nilai <em>lat</em> dan <em>lng</em> kosong).</td>
+      <td>Sistem membatalkan proses penyimpanan dan menampilkan peringatan bahwa titik lokasi wajib ditentukan pada peta interaktif.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC23</strong></td>
+      <td>Validasi Format dan Ukuran Foto</td>
+      <td>Mengunggah berkas bukti berformat tidak sah (misal: .pdf, .docx) atau berkas gambar yang berukuran melebihi batas 5 MB.</td>
+      <td>Sistem menolak berkas unggahan dan mengembalikan pesan kesalahan bahwa format atau kapasitas berkas tidak memenuhi syarat.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC24</strong></td>
+      <td>Pelacakan Laporan dengan Kode Valid</td>
+      <td>Memasukkan kode pelacakan yang terdaftar (contoh: <code>CL-188096</code> atau shorthand <code>188096</code>) pada halaman <code>/status</code>.</td>
+      <td>Sistem menampilkan rincian informasi laporan terkini, tanggal kejadian, kecamatan lokasi, serta status tahapan verifikasi petugas.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC25</strong></td>
+      <td>Pelacakan Kode Tidak Ditemukan</td>
+      <td>Memasukkan kode pelacakan yang tidak terdaftar dalam basis data sistem.</td>
+      <td>Sistem mengembalikan respon HTTP 404 Not Found dengan pesan pemberitahuan "Kode laporan tidak ditemukan."</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC26</strong></td>
+      <td>Visibilitas Laporan di Peta Publik</td>
+      <td>Meninjau peta publik setelah status laporan diperbarui oleh petugas.</td>
+      <td>Laporan yang telah berstatus "diverifikasi" muncul sebagai penanda laporan masyarakat pada peta publik, sedangkan laporan "pending" atau "ditolak" tidak ditampilkan.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+
+    <tr class="subhead-row">
+      <td colspan="5">E. Panel Administrator</td>
+    </tr>
+    <tr>
+      <td><strong>TC27</strong></td>
+      <td>Dashboard Administrator</td>
+      <td>Membuka rute <code>/admin/dashboard</code> dengan hak akses administrator yang terautentikasi.</td>
+      <td>Sistem menyajikan ringkasan metrik operasional (total catatan sumber, kejadian terverifikasi, laporan warga, pending badge), grafik sebaran kanonikal, dan tabel laporan masuk.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC28</strong></td>
+      <td>Peta Administrasi & Monitoring</td>
+      <td>Mengakses halaman <code>/admin/peta</code> untuk memantau sebaran data spasial.</td>
+      <td>Peta admin menampilkan seluruh penanda titik katalog inventarisasi, penanda laporan pending (kuning), dan penanda laporan diverifikasi (hijau) secara terintegrasi.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC29</strong></td>
+      <td>Verifikasi Laporan Masuk</td>
+      <td>Petugas memeriksa laporan berstatus pending pada halaman <code>/admin/verifikasi</code> dan menyetujui laporan (<em>diverifikasi</em>).</td>
+      <td>Status laporan berhasil diperbarui menjadi "diverifikasi" dalam basis data, catatan tindak lanjut petugas tersimpan, dan laporan aktif tampil di peta publik.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC30</strong></td>
+      <td>Penolakan Laporan Masuk</td>
+      <td>Petugas menolak laporan yang tidak valid atau fiktif disertai alasan penolakan pada catatan admin.</td>
+      <td>Status laporan diperbarui menjadi "ditolak", alasan penolakan tersimpan di basis data, dan laporan tidak ditampilkan pada peta publik.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC31</strong></td>
+      <td>Konversi Laporan Menjadi Titik Rawan</td>
+      <td>Mengaktifkan opsi "Jadikan titik lokasi" saat memverifikasi laporan masyarakat.</td>
+      <td>Sistem otomatis membuat entri titik lokasi baru di tabel <code>spots</code> dengan ID <code>lpr_*</code> serta menetapkan kategori kanonikal secara tepat ("Abrasi dan Gelombang Ekstrim" untuk abrasi, "Banjir Rob" untuk rob).</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC32</strong></td>
+      <td>Tambah Titik Rawan Manual</td>
+      <td>Mengisi form tambah titik lokasi baru pada <code>/admin/titik</code>, memilih titik koordinat di peta, dan menekan tombol simpan.</td>
+      <td>Sistem berhasil menyimpan titik rawan baru ke dalam tabel <code>spots</code> dengan status koordinat dan tingkat kerawanan yang ditentukan.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC33</strong></td>
+      <td>Perbarui Data Titik Rawan (<em>Update</em>)</td>
+      <td>Mengubah atribut nama lokasi, tingkat kerawanan, atau estimasi dampak fisik pada titik rawan yang telah ada.</td>
+      <td>Sistem memperbarui baris data titik rawan bersangkutan dan data terkini langsung terefleksi pada tabel dan peta administrasi.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC34</strong></td>
+      <td>Hapus Titik Rawan (<em>Delete</em>)</td>
+      <td>Menghapus salah satu titik lokasi rawan melalui tombol aksi hapus pada panel admin.</td>
+      <td>Sistem menghapus baris titik lokasi terpilih dari tabel <code>spots</code> secara permanen dan meniadakan penandanya dari peta.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC35</strong></td>
+      <td>Pengelolaan Arsip Data Laporan</td>
+      <td>Membuka halaman <code>/admin/data-laporan</code> untuk audit menyeluruh.</td>
+      <td>Sistem menyajikan tabel komprehensif seluruh riwayat laporan masyarakat yang masuk disertai fungsionalitas penyaringan status dan pencarian kata kunci.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+
+    <tr class="subhead-row">
+      <td colspan="5">F. Chatbot Asisten Informasi HARA</td>
+    </tr>
+    <tr>
+      <td><strong>TC36</strong></td>
+      <td>Inisialisasi Jendela Percakapan</td>
+      <td>Menekan ikon asisten HARA pada peramban web.</td>
+      <td>Panel percakapan terbuka secara elegan dengan menyajikan salam pembuka (<em>welcome message</em>), identitas asisten cerdas, dan pilihan topik bantuan awal.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC37</strong></td>
+      <td>Pengiriman Pertanyaan Informasi</td>
+      <td>Mengirimkan pertanyaan teks mengenai daerah rawan banjir rob atau abrasi di pesisir Kota Bengkulu.</td>
+      <td>Sistem memproses pertanyaan melalui <code>ChatService</code> dan menyajikan respon jawaban informatif, edukatif, serta relevan dengan kebencanaan pesisir.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC38</strong></td>
+      <td>Penanganan Pertanyaan Kosong</td>
+      <td>Menekan tombol kirim tanpa mengisikan karakter teks atau hanya memasukkan spasi pada kolom chat.</td>
+      <td>Sistem menolak pengiriman pesan dengan respon status HTTP 400 dan menampilkan peringatan "Pesan tidak boleh kosong."</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+    <tr>
+      <td><strong>TC39</strong></td>
+      <td>Bantuan Tata Cara Pelaporan</td>
+      <td>Mengajukan pertanyaan seputar prosedur pelaporan kejadian bencana pesisir kepada HARA.</td>
+      <td>Asisten HARA memberikan panduan langkah demi langkah pelaporan masyarakat dan mengarahkan pengguna menuju tautan formulir <code>/laporan</code>.</td>
+      <td style="text-align: center;"><span class="badge-lulus">Lulus</span></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Pembahasan Hasil Pengujian Fungsional</h4>
+<p>
+Berdasarkan pelaksanaan 39 skenario pengujian fungsional <em>Black-Box Testing</em> yang terangkum pada Tabel 4.1, seluruh skenario uji memperoleh status <strong>Lulus (100%)</strong>. Hal ini membuktikan bahwa:
+</p>
+<ol>
+  <li><strong>Keamanan Autentikasi dan Otorisasi:</strong> Seluruh rute administratif dan endpoint manipulasi data terlindungi secara ketat oleh <em>token-based authentication</em>. Upaya akses tanpa kredensial yang sah secara konsisten ditolak oleh sistem dengan kode status HTTP 401 Unauthorized, serta serangan eksploitasi berulang berhasil diredam oleh mekanisme <em>rate limiting</em> (HTTP 429).</li>
+  <li><strong>Integritas dan Visualisasi Geospasial:</strong> Peta interaktif Leaflet.js terbukti mampu menyajikan 57 titik inventaris awal pesisir Kota Bengkulu secara presisi. Mekanisme pergantian layer peta (<em>OSM</em> dan <em>Esri Satellite</em>), <em>filtering</em> dinamis jenis ancaman, penayangan <em>popup</em> informasi detail, hingga <em>overlay</em> citra raster Zona Bahaya GEA InaRISK BNPB berfungsi tanpa hambatan.</li>
+  <li><strong>Validasi dan Pelaporan Partisipatif:</strong> Alur pelaporan masyarakat berhasil memvalidasi kelengkapan data administratif, batasan wilayah geografis (koordinat wajib berada di dalam batas Kota Bengkulu), serta integritas berkas foto dokumentasi. Penerbitan kode unik <code>CL-xxxxxx</code> memudahkan warga dalam melacak proses tindak lanjut laporan di halaman pelacakan status.</li>
+  <li><strong>Konsistensi Kategorisasi Data Administrator:</strong> Mekanisme verifikasi laporan yang dikonversi menjadi titik lokasi rawan baru (<em>jadikan titik</em>) telah bekerja secara otomatis dan konsisten. Titik baru bertipe abrasi secara tepat dipetakan ke dalam kategori kanonikal <em>"Abrasi dan Gelombang Ekstrim"</em>, sehingga diagram sebaran jenis catatan pada dashboard statistik menyajikan agregasi data yang seragam dan tidak terduplikasi.</li>
+  <li><strong>Kesiapan Layanan Asisten Cerdas HARA:</strong> Fungsionalitas antarmuka chatbot interaktif mampu memfasilitasi komunikasi dua arah untuk memberikan panduan pelaporan dan edukasi mitigasi bencana pesisir kepada masyarakat.</li>
+</ol>
+
+<div class="page-break"></div>
+
+<h3>4.3.2 Hasil Pengujian Otomatis (<em>Automated Testing</em>)</h3>
+
+<p>
+Pengujian otomatis dilakukan untuk melengkapi pengujian manual dengan mengevaluasi logika internal, integritas dependensi antar-modul, validasi skema basis data, dan keabsahan respon API secara berulang (<em>regression testing</em>). Pengujian otomatis pada proyek COASTALERT diimplementasikan menggunakan framework pengujian <strong>PHPUnit 12.5.43</strong> yang terintegrasi secara <em>native</em> pada lingkungan Laravel 13 dan dijalankan di atas runtime <strong>PHP 8.3.33</strong>.
+</p>
+
+<p>
+Pengujian dijalankan pada basis data terisolasi (<code>coastalert_test</code>) yang dibuat dan dihapus secara otomatis saat siklus pengujian berlangsung. Hal ini menjamin bahwa basis data operasional utama (<code>coastalert</code>) beserta 57 data inventaris awal titik rawan dan 10 data laporan demo tidak mengalami perubahan maupun terdampak selama pengujian berjalan.
+</p>
+
+<h4>Bukti Hasil Eksekusi Test Suite</h4>
+
+<div class="code-block">PHPUnit 12.5.43 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.33
+Configuration: C:\laragon\www\coastalert\phpunit.xml
+
+Time: 00:04.147, Memory: 62.00 MB
+
+Admin Auth (Tests\Feature\AdminAuth)
+ ✔ Login admin menghasilkan token dan endpoint terlindungi menerimanya
+ ✔ Login admin menerima password yang diberi tanda kutip
+ ✔ Password yang salah ditolak
+ ✔ Endpoint terlindungi memerlukan token bearer
+ ✔ Logout membatalkan token
+ ✔ Token kedaluwarsa ditolak dan dibersihkan saat login berikutnya
+ ✔ Login tidak tersedia jika password admin belum dikonfigurasi
+ ✔ Percobaan login berlebihan dibatasi
+
+Chat Api (Tests\Feature\ChatApi)
+ ✔ Pesan chat kosong ditolak
+ ✔ Chat mengirimkan aliran ndjson ollama ke browser
+ ✔ Chat mengembalikan status 503 ketika ollama tidak tersedia
+ ✔ Chat mengembalikan status 503 ketika model tidak ditemukan
+ ✔ Chat mengembalikan status 502 untuk kesalahan ollama lainnya
+ ✔ Status chat menunjukkan siap ketika model tersedia
+ ✔ Status chat menunjukkan model tidak ditemukan
+ ✔ Status chat menunjukkan ollama tidak aktif
+
+Example (Tests\Feature\Example)
+ ✔ Aplikasi mengembalikan respons berhasil
+
+Example (Tests\Unit\Example)
+ ✔ Nilai true dinyatakan benar
+
+Import Api (Tests\Feature\ImportApi)
+ ✔ Import memerlukan token admin
+ ✔ Simulasi import tidak menyimpan data dan import ulang memperbarui baris yang sama
+ ✔ Fitur tidak valid dilaporkan tanpa menyimpan data
+ ✔ Import di luar batas wilayah diarsipkan dan titik aktif tidak boleh diarsipkan
+ ✔ Import csv menerima teks dan file yang diunggah
+ ✔ Import menolak json tidak valid dan csv kosong
+
+Import Legacy Command (Tests\Feature\ImportLegacyCommand)
+ ✔ Perintah menolak import jika database sumber dan target sama
+
+Legacy (Tests\Unit\Legacy)
+ ✔ Angka dinormalisasi seperti api lama
+ ✔ Boolean dan teks mengikuti logika api lama
+ ✔ Id titik laporan konsisten dan sesuai panjang kolom
+ ✔ Id baru menggunakan awalan yang diminta
+ ✔ Jenis ancaman mengembalikan label baku dan menangani abrasi
+
+Page (Tests\Feature\Page)
+ ✔ Semua halaman publik dapat diakses
+ ✔ Semua halaman admin dapat diakses
+ ✔ Route bernama mengarah ke url yang sesuai
+ ✔ Halaman awal admin diarahkan ke dashboard admin
+ ✔ Aset dan folder upload tersedia
+ ✔ Halaman publik menampilkan tata letak dan elemen utama
+ ✔ Halaman admin menampilkan tata letak dan elemen utama
+
+Photo Service (Tests\Unit\PhotoService)
+ ✔ Deteksi byte gambar mengenali format gambar yang didukung
+ ✔ Penghapusan hanya menerima lokasi di dalam folder upload
+
+Report Api (Tests\Feature\ReportApi)
+ ✔ Alur pengiriman pelacakan dan verifikasi laporan publik
+ ✔ Statistik dan daftar laporan publik tidak menyertakan laporan yang ditolak
+ ✔ Foto laporan divalidasi dan hanya disimpan jika berupa gambar valid
+ ✔ Laporan di luar batas wilayah diarsipkan dan disembunyikan dari endpoint publik
+ ✔ Validasi laporan dan respons kesalahan pelacakan
+ ✔ Admin dapat menolak dan menghapus laporan aktif
+ ✔ Verifikasi laporan menjadi titik memerlukan koordinat valid di dalam wilayah
+ ✔ Verifikasi laporan abrasi menjadi titik otomatis masuk kategori abrasi dan gelombang ekstrim
+
+Spot Api (Tests\Feature\SpotApi)
+ ✔ Daftar titik publik dan filter sesuai dengan kontrak api lama
+ ✔ Admin dapat menambah memperbarui dan menghapus titik
+ ✔ Validasi titik menolak nilai yang kosong dan koordinat di luar wilayah
+ ✔ Titik yang diarsipkan disembunyikan dari endpoint publik
+ ✔ Detail titik mengembalikan field status yang terstandarisasi
+
+Stats Api (Tests\Feature\StatsApi)
+ ✔ Statistik publik menghitung titik tanpa menyertakan data pribadi laporan
+ ✔ Statistik admin menyertakan jumlah laporan ditolak dan detail laporan
+ ✔ Meta mengembalikan pilihan filter sesuai api lama
+ ✔ Statistik gea diambil dari file sumber yang telah disalin
+
+Wilayah Service (Tests\Unit\WilayahService)
+ ✔ Titik diklasifikasikan berdasarkan batas wilayah kota
+ ✔ Koordinat kosong atau tidak valid memerlukan pemeriksaan manual
+
+OK (58 tests, 437 assertions)</div>
+<div class="caption">Gambar 4.1 Bukti Eksekusi Pengujian Otomatis Menggunakan PHPUnit</div>
+
+<p><strong>Tabel 4.2 Rekapitulasi Hasil Pengujian Fungsional Otomatis</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 10%;">No.</th>
+      <th style="width: 55%;">Keterangan Parameter</th>
+      <th style="width: 35%;">Hasil Pengujian Aktual</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Jumlah pengujian otomatis (<em>Total Tests</em>)</td>
+      <td><strong>58 pengujian</strong></td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Pengujian berhasil (<em>Passed Tests</em>)</td>
+      <td><strong>58 pengujian</strong></td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Pengujian gagal (<em>Failed / Errors</em>)</td>
+      <td><strong>0 pengujian</strong></td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Jumlah asersi verifikasi (<em>Total Assertions</em>)</td>
+      <td><strong>437 assertions</strong></td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Durasi eksekusi pengujian (<em>Execution Time</em>)</td>
+      <td><strong>4,15 detik</strong></td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>Penggunaan memori (<em>Memory Consumption</em>)</td>
+      <td><strong>62,00 MB</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>Pembahasan Hasil Pengujian Otomatis</h4>
+<p>
+Berdasarkan hasil rekapitulasi pada Tabel 4.2, tingkat keberhasilan pengujian otomatis dapat dihitung menggunakan formula persentase standar sebagai berikut:
+</p>
+
+<div class="formula-box">
+  Persentase Keberhasilan = ( Jumlah Pengujian Berhasil / Jumlah Seluruh Pengujian ) &times; 100%<br>
+  Persentase Keberhasilan = ( 58 / 58 ) &times; 100% = <strong>100%</strong>
+</div>
+
+<p>
+Hasil perhitungan menunjukkan bahwa pengujian otomatis mencapai tingkat keberhasilan mutlak sebesar <strong>100%</strong>. Seluruh 58 unit pengujian yang mencakup 437 titik asersi berhasil dieksekusi tanpa menimbulkan galat (<em>error</em>), kegagalan (<em>failure</em>), maupun peringatan (<em>warning</em>).
+</p>
+
+<h3>4.3.3 Pengujian Nonfungsional</h3>
+
+<p>
+Pengujian nonfungsional dilakukan untuk mengevaluasi atribut kualitas sistem di luar fungsionalitas dasar, yang meliputi aspek responsivitas antarmuka, efisiensi waktu tanggap, serta keandalan arsitektur keamanan.
+</p>
+
+<h4>1. Pengujian Responsivitas Antarmuka (<em>Responsive Layout</em>)</h4>
+<ul>
+  <li><strong>Desktop/Laptop (1920&times;1080 px & 1366&times;768 px):</strong> Tata letak multi-kolom tampil proporsional dengan sidebar peta dan panel kontrol yang dapat diakses penuh.</li>
+  <li><strong>Tablet / iPad (768&times;1024 px):</strong> Peta Leaflet secara dinamis mengatur ulang ukuran kanvas (<em>auto-resize</em>) tanpa distorsi posisi penanda.</li>
+  <li><strong>Ponsel Cerdas / Mobile (375&times;667 px hingga 412&times;915 px):</strong> Menu navigasi beralih ke mode <em>collapsible drawer menu</em>, tabel data mengaktifkan gulir horizontal otomatis, dan kartu statistik berbaris secara vertikal.</li>
+</ul>
+
+<h4>2. Pengujian Waktu Tanggap Sistem (<em>Performance and Latency</em>)</h4>
+<p><strong>Tabel 4.3 Hasil Pengukuran Waktu Tanggap (<em>Latency</em>) Halaman dan Endpoint Utama</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th style="width: 8%;">No.</th>
+      <th style="width: 32%;">Halaman / Endpoint API</th>
+      <th style="width: 18%;">Jenis Permintaan</th>
+      <th style="width: 22%;">Ukuran Respon / Data</th>
+      <th style="width: 20%;">Waktu Tanggap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Halaman Beranda (<code>/</code>)</td>
+      <td>GET (HTML)</td>
+      <td>Halaman muka statis & dinamis</td>
+      <td>0,67 detik (Cepat)</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Halaman Peta Interaktif (<code>/peta</code>)</td>
+      <td>GET (HTML)</td>
+      <td>Halaman peta Leaflet</td>
+      <td>0,94 detik (Optimal)</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Dashboard Statistik (<code>/dashboard</code>)</td>
+      <td>GET (HTML)</td>
+      <td>Template visualisasi grafik</td>
+      <td>0,60 detik (Sangat Cepat)</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Endpoint Katalog Titik (<code>/api/spots</code>)</td>
+      <td>GET (JSON)</td>
+      <td>63 baris data spasial titik</td>
+      <td>1,16 detik (Baik)</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>Endpoint Statistik (<code>/api/stats</code>)</td>
+      <td>GET (JSON)</td>
+      <td>Agregasi data titik & laporan</td>
+      <td>0,93 detik (Cepat)</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4>3. Pengujian Keamanan Sistem (<em>Security Testing</em>)</h4>
+<ol>
+  <li><strong>Proteksi CSRF:</strong> Seluruh formulir berbasis web publik dilindungi oleh token CSRF bawaan Laravel (<code>@csrf</code>), menolak pengiriman form eksternal tanpa token otentik.</li>
+  <li><strong>Sanitasi Masukan & Proteksi XSS:</strong> Seluruh masukan teks dari pengguna yang ditampilkan pada dokumen Blade maupun jendela popup disaring secara ketat menggunakan fungsi sanitasi (<code>esc()</code> dan <em>HTML entity encoding</em>).</li>
+  <li><strong>Keamanan Kueri Basis Data:</strong> Interaksi data pada <code>ReportService</code> dan <code>SpotService</code> menggunakan <em>Prepared Statements</em> melalui Eloquent ORM dan PDO, sehingga kebal terhadap serangan <em>SQL Injection</em>.</li>
+  <li><strong>Pencegahan Akses Cache (<em>Anti-Caching Policy</em>):</strong> Penerapan middleware <code>api.nostore</code> mengirimkan header <code>Cache-Control: no-store, no-cache, must-revalidate, max-age=0</code>, mencegah peramban publik menyimpan riwayat data administratif atau identitas pelapor.</li>
+</ol>
+
+<h3>4.3.4 Kesimpulan Pengujian</h3>
+
+<p>
+Berdasarkan keseluruhan tahapan pengujian fungsional (<em>Black-Box Testing</em>), pengujian otomatis (<em>PHPUnit</em>), serta pengujian nonfungsional yang telah dilaksanakan terhadap sistem informasi geografis <strong>COASTALERT</strong>, dapat ditarik beberapa kesimpulan pokok sebagai berikut:
+</p>
+
+<ol>
+  <li><strong>Efektivitas Fungsional Sistem:</strong> Seluruh 39 skenario pengujian fungsional <em>Black-Box Testing</em> berhasil diselesaikan dengan predikat <strong>Lulus (100%)</strong>.</li>
+  <li><strong>Kestabilan dan Keandalan Kode:</strong> Pengujian otomatis menggunakan PHPUnit mencatatkan tingkat kelulusan sempurna sebesar <strong>100%</strong> (58 pengujian berhasil dari 58 pengujian, dengan 437 asersi terverifikasi).</li>
+  <li><strong>Integritas Data Geospasial:</strong> Sistem terbukti mampu memelihara integritas 57 data inventaris awal titik rawan pesisir Kota Bengkulu tanpa mengalami perubahan atau kerusakan data.</li>
+  <li><strong>Kualitas Nonfungsional:</strong> Sistem menunjukkan tata letak antarmuka yang adaptif pada berbagai perangkat, latensi pemrosesan data di bawah 1,2 detik, serta perlindungan keamanan yang solid.</li>
+</ol>
+
+<div class="alert-box">
+  <strong>Catatan Evaluasi Teknis:</strong>
+  <ul style="margin: 4px 0 0 0; padding-left: 18px;">
+    <li><strong>Redundansi Teks Validasi Form Laporan:</strong> Pada berkas <code>StoreReportRequest</code>, aturan validasi kolom <code>lat</code> dan <code>lng</code> memunculkan pesan kesalahan ganda jika koordinat kosong. Disarankan dirapikan menjadi satu pesan terpadu pada rilis lanjutan.</li>
+    <li><strong>Ketergantungan Eksternal AI HARA:</strong> Fitur percakapan cerdas HARA bergantung pada keaktifan daemon server Ollama lokal. Penanganan <em>fallback</em> HTTP 503 telah terbukti aman saat server AI luring.</li>
+  </ul>
+</div>
+
+</body>
+</html>
